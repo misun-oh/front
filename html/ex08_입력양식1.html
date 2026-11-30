@@ -1,11 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
+    <style>
+      input,
+      select {
+        /* background-color: red; */
+      }
+    </style>
+  </head>
+  <body>
     <h1>입력양식</h1>
     <!-- 서버에 데이터를 전달 하기 -->
     <!-- 1. form태그 안에 입력양식을 작성 -->
@@ -13,65 +19,93 @@
     <!-- tab : 들여쓰기, shift + tab : 백탭 -->
     <!-- value : 화면에 출력되는 내용 - 서버에 넘어가는 값, name : 서버에 전달되는 이름-->
     <form action="">
-    
-        <label>아이디 <input type="text" name="id" id="userId" value="abc"></label>
-        <label for="userPw">비밀번호</label> <input type="password" name="pw" id="userPw">
-        <input type="submit" value="전송">
-
+      <label
+        >아이디 <input type="text" name="id" id="userId" value="abc"
+      /></label>
+      <label for="userPw">비밀번호</label>
+      <input type="password" name="pw" id="userPw" />
+      <input type="submit" value="전송" />
     </form>
 
-    <hr>
+    <hr />
 
     <!-- placeholder : 입력 힌트 - value속성의 값이 없을때만 보여집니다. -->
-    <input type="text" name="" id="" placeholder="아이디를 입력해주세요!" value="abc">
-    <input type="text" name="" id="" placeholder="000-000-000">
+    <input
+      type="text"
+      name=""
+      id=""
+      placeholder="아이디를 입력해주세요!"
+      value="abc"
+    />
+    <input type="text" name="" id="" placeholder="000-000-000" />
 
-    <hr>
+    <hr />
     <!--요소가 속해있는 form을 기준으로 폼을 전송하거나 초기화 할수 있다!-->
     <form action="">
-
-        <input type="text" name="" id="">
-        <input type="submit" value="전송(요청)"> <!-- 서버에 요청(전송) -->
-        <input type="reset" value="초기화">  <!-- 입력요소의 값을 초기화 -->
-        <input type="button" value="일반버튼"> <!-- 자바스크립트가 요소를 선택해서 이벤트를 추가삭제-->
-
+      <input type="text" name="" id="" />
+      <input type="submit" value="전송(요청)" />
+      <!-- 서버에 요청(전송) -->
+      <input type="reset" value="초기화" />
+      <!-- 입력요소의 값을 초기화 -->
+      <input type="button" value="일반버튼" />
+      <!-- 자바스크립트가 요소를 선택해서 이벤트를 추가삭제-->
     </form>
 
-    <hr>
+    <hr />
 
     <h3>체크박스와 라디오버튼</h3>
-    <input type="radio" name="" id="">라디오버튼은 여러항목중 한개를 선택 할 수 있다<br>
-    <input type="checkbox" name="" id="">체크박스는 여러항목중 여러개를 선택 할 수 있다
-    
+    <input type="radio" name="" id="" />라디오버튼은 여러항목중 한개를 선택 할
+    수 있다<br />
+    <input type="checkbox" name="" id="" />체크박스는 여러항목중 여러개를 선택
+    할 수 있다
+
     <!--체크된 값만 서버로 전달된다-->
     <form action="">
-        <fieldset>
-            <legend>취미</legend>
-            <input type="checkbox" name="hobby" id="" value="1">축구
-            <input type="checkbox" name="hobby" id="" value="2">야구
-            <input type="checkbox" name="hobby" id="" value="3">농구
-            <input type="checkbox" name="hobby" id="" value="4">배구
-            <input type="checkbox" name="hobby" id="" value="5">배드민턴
+      <fieldset>
+        <legend>취미</legend>
+        <input type="checkbox" name="hobby" id="" value="1" checked />축구
+        <input type="checkbox" name="hobby" id="" value="2" />야구
+        <input type="checkbox" name="hobby" id="" value="3" />농구
+        <input type="checkbox" name="hobby" id="" value="4" />배구
+        <input type="checkbox" name="hobby" id="" value="5" checked />배드민턴
+      </fieldset>
+      <fieldset>
+        <legend>성별</legend>
+        <!-- checked : 체크상태로 변경 -->
+        <input type="radio" name="gender" id="" value="m" checked />남
+        <input type="radio" name="gender" id="" value="f" />여
+      </fieldset>
 
-        </fieldset>
-        <fieldset>
-            <legend>성별</legend>
-            <input type="radio" name="gender" id="" value="m">남
-            <input type="radio" name="gender" id="" value="f">여
+      <input type="color" name="color" id="" /><br />
+      <input type="date" name="date" id="" />
+      <input type="time" name="time" id="" /><br />
+      <input type="datetime-local" name="datetime" id="" /><br /><br />
+      <textarea name="textarea" id="" rows="5" cols="100"></textarea>
 
-        </fieldset>
+      <br /><input type="submit" value="체크박스 라디오버튼 전송" />
 
-        <input type="color" name="color" id=""><br>
-        <input type="date" name="date" id="">
-        <input type="time" name="time" id=""><br>
-        <input type="datetime-local" name="datetime" id=""><br><br>
-        <textarea name="textarea" id="" rows="5" cols="100"></textarea>
+      <input type="text" name="" id="" />
 
-        <br><input type="submit" value="체크박스 라디오버튼 전송">
+      <!--?    nation=kor   -->
+      <select name="nation" id="">
+        <option value="">-- 선택 --</option>
+        <option value="kor" selected>한국</option>
+        <option value="en">미국</option>
+        <option value="jp">일본</option>
+      </select>
 
-        <input type="text" name="" id="">
-        
+      <br />
+      <label for="pet-select">반려동물 선택</label>
+      <select id="pet-select" name="pet">
+        <optgroup label="포유류">
+          <option value="dog">강아지</option>
+          <option value="cat">고양이</option>
+        </optgroup>
+        <optgroup label="조류">
+          <option value="parrot">앵무새</option>
+          <option value="canary">카나리아</option>
+        </optgroup>
+      </select>
     </form>
-
-</body>
+  </body>
 </html>

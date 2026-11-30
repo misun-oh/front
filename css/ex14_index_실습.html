@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>basic.css 종합 실습</title>
+    <!-- basic.css 연결 (폴더 위치에 맞게 경로 확인) -->
+    <link rel="stylesheet" href="css/basic.css" />
+  </head>
+  <body>
+    <!-- 1. 상단 네비게이션 헤더 -->
+    <header>
+      <div>
+        <span>DEV ACADEMY</span>
+        <span>관리자 모드</span>
+      </div>
+      <div>
+        <span>오미선 강사님</span>
+        <button type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <!-- 2. 메인 컨테이너 -->
+    <main>
+      <!-- 섹션 타이틀 -->
+      <div>
+        <h1>수강생 출결 및 현황</h1>
+        <p>
+          basic.css 유틸리티 클래스만으로 구성한 대시보드입니다.
+        </p>
+      </div>
+
+      <!-- 3. 요약 카드 (3열 Grid) -->
+      <section>
+        <div>
+          <p>전체 수강생</p>
+          <p>28명</p>
+        </div>
+        <div>
+          <p>금일 출석</p>
+          <p>26명</p>
+        </div>
+        <div>
+          <p>결석 / 지각</p>
+          <p>2명</p>
+        </div>
+      </section>
+
+      <!-- 4. 검색 및 신규 등록 폼 -->
+      <section>
+        <h2>수강생 검색 및 빠른 등록</h2>
+        <form>
+          <div>
+            <select name="course">
+              <option value="">전체 과정</option>
+              <option value="frontend">프론트엔드 기초</option>
+              <option value="java">Java 풀스택</option>
+            </select>
+            <input
+              type="text"
+              placeholder="이름을 입력하세요"
+            />
+            <button type="submit">조회</button>
+          </div>
+          <button type="button">+ 신규 등록</button>
+        </form>
+      </section>
+
+      <!-- 5. 수강생 목록 테이블 -->
+      <section>
+        <div>
+          <h2>수강생 목록</h2>
+          <span>최근 업데이트: 오늘</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>번호</th>
+              <th>이름</th>
+              <th>수강 과정</th>
+              <th>출결 상태</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>김민준</td>
+              <td>프론트엔드 기초</td>
+              <td><span>출석</span></td>
+              <td>
+                <span>상세보기</span>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>이서연</td>
+              <td>Java 풀스택</td>
+              <td><span>결석</span></td>
+              <td>
+                <span>상세보기</span>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>박지훈</td>
+              <td>프론트엔드 기초</td>
+              <td><span>병가</span></td>
+              <td>
+                <span>상세보기</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

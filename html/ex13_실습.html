@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        list-style: none;
+        padding: 0px;
+      }
+      li {
+        /* display: inline; */
+        display: inline-block;
+        width: 150px;
+        height: 100px;
+        line-height: 100px;
+        background-color: bisque;
+        border-radius: 20px;
+        text-align: center;
+      }
+      /* 가상선택자 :hover 마우스가 올라간 상태 */
+      li:hover {
+        background-color: black;
+        color: wheat;
+      }
+    </style>
+    <!-- <link rel="stylesheet" href="/css/css/basic.css"> -->
+    <link rel="stylesheet" href="../css/css/basic.css" />
+  </head>
+  <body>
+    <h1 class="title">타이틀</h1>
+
+    (tr>td*3)*3
+    <table>
+      <tr>
+        <th>셀1</th>
+        <th>셀2</th>
+        <th>셀3</th>
+      </tr>
+      <tr>
+        <td>셀1</td>
+        <td>셀2</td>
+        <td>셀3</td>
+      </tr>
+      <tr>
+        <td>셀1</td>
+        <td>셀2</td>
+        <td>셀3</td>
+      </tr>
+    </table>
+    <ul>
+      <li>메뉴1</li>
+      <li>메뉴2</li>
+      <li>메뉴3</li>
+      <li>메뉴4</li>
+    </ul>
+  </body>
+</html>

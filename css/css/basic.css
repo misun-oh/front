@@ -1,0 +1,1146 @@
+/* ============================================================
+   basic.css — 자주 쓰는 스타일 모음 (유틸리티 클래스 모음집)
+   ------------------------------------------------------------
+   사용법:
+   <head> 안에 아래 한 줄만 추가하면 바로 사용할 수 있습니다.
+   <link rel="stylesheet" href="basic.css">
+
+   구성:
+   1. 리셋(reset)      - 브라우저 기본 스타일 통일
+   2. 색상 변수        - 자주 쓰는 색을 변수로 미리 등록
+   3. 너비 / 높이       - w-*, h-*
+   4. display          - d-*
+   5. flexbox          - flex-*, justify-*, items-*, gap-*
+   6. grid             - grid-cols-*
+   7. 여백(margin/padding) - m-*, p-*
+   8. 텍스트           - text-*, fw-*, fs-*
+   9. 색               - text-색상, bg-색상
+   10. 테두리 / 둥글기  - border-*, rounded-*
+   11. position        - pos-*, inset-*
+   12. 기타 자주 쓰는 것 - shadow, overflow, cursor, transition
+   ============================================================ */
+
+/* ============================================================
+   1. 리셋(reset) — 브라우저마다 다른 기본값을 통일
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+body {
+  font-family:
+    -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   2. 색상 변수 — 프로젝트 전체에서 재사용할 색을 한 곳에 등록
+   :root에 등록해두면 var(--primary) 처럼 어디서든 꺼내 쓸 수 있음
+   ============================================================ */
+
+/* 가져다 사용할 수 있는 클래스를 정의 */
+
+/* 
+  변수 
+  --변수명 : 값;
+*/
+:root {
+  /* 색상 */
+  --primary: #2f49e8;
+  --secondary: #0ea5a0;
+  --accent: #ff5a36;
+  --dark: #131b29;
+  --gray: #5b6675;
+  --gray-light: #cbd3db;
+  --light: #edf1f3;
+  --white: #ffffff;
+  --danger: #e0483c;
+  --success: #1e9e5a;
+  --warning: #ffd166;
+  --navy: navy;
+  --ff: rgb(23, 7, 163);
+
+  /* 여백/모서리에 쓸 공용 스케일 (아래 margin/padding/rounded에서 사용) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+/* ============================================================
+   3. 너비 / 높이
+   ============================================================ */
+/* 비율(%) 너비 */
+.w-25 {
+  width: 25%;
+}
+.w-50 {
+  width: 50%;
+}
+.w-75 {
+  width: 75%;
+}
+.w-85 {
+  width: 80%;
+}
+.w-100 {
+  width: 100%;
+}
+.w-auto {
+  width: auto;
+}
+
+/* 자주 쓰는 고정 픽셀 너비 */
+.w-100px {
+  width: 100px;
+}
+.w-150px {
+  width: 150px;
+}
+.w-200px {
+  width: 200px;
+}
+.w-300px {
+  width: 300px;
+}
+.w-400px {
+  width: 400px;
+}
+.w-500px {
+  width: 500px;
+}
+.w-600px {
+  width: 600px;
+}
+
+.max-w-100 {
+  max-width: 100%;
+}
+.max-w-sm {
+  max-width: 400px;
+}
+.max-w-md {
+  max-width: 700px;
+}
+.max-w-lg {
+  max-width: 1000px;
+}
+.max-w-xl {
+  max-width: 1280px;
+}
+.min-w-0 {
+  min-width: 0;
+} /* flex/grid 안에서 자식이 안 줄어드는 문제 해결용 */
+
+/* 비율(%) 높이 */
+
+.h-25 {
+  height: 25%;
+}
+.h-50 {
+  height: 50%;
+}
+.h-75 {
+  height: 75%;
+}
+.h-100 {
+  height: 100%;
+}
+.h-auto {
+  height: auto;
+}
+
+/* 비율(%) 높이 */
+.lh-25 {
+  height: 25%;
+}
+.lh-50 {
+  height: 50%;
+}
+.lh-75 {
+  height: 75%;
+}
+.lh-100 {
+  height: 100%;
+}
+.lh-auto {
+  line-height: auto;
+}
+
+/* 화면 전체 높이 */
+.h-screen {
+  height: 100vh;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+
+/* 자주 쓰는 고정 픽셀 높이 */
+.h-50px {
+  height: 50px;
+}
+.h-100px {
+  height: 100px;
+}
+.h-150px {
+  height: 150px;
+}
+.h-200px {
+  height: 200px;
+}
+.h-300px {
+  height: 300px;
+}
+
+/* 정사각형/원형 만들 때 유용 */
+.square-40 {
+  width: 40px;
+  height: 40px;
+}
+.square-60 {
+  width: 60px;
+  height: 60px;
+}
+.square-80 {
+  width: 80px;
+  height: 80px;
+}
+.square-120 {
+  width: 120px;
+  height: 120px;
+}
+
+/* ============================================================
+   4. display
+   ============================================================ */
+.d-block {
+  display: block;
+}
+.d-inline {
+  display: inline;
+}
+.d-inline-block {
+  display: inline-block;
+}
+.d-flex {
+  display: flex;
+}
+.d-inline-flex {
+  display: inline-flex;
+}
+.d-grid {
+  display: grid;
+}
+.d-none {
+  display: none;
+}
+
+/* ============================================================
+   5. flexbox — 가장 많이 쓰는 레이아웃 도구
+   ============================================================ */
+.flex-row {
+  flex-direction: row;
+}
+.flex-row-rev {
+  flex-direction: row-reverse;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-col-rev {
+  flex-direction: column-reverse;
+}
+/* 자식요소의 너비의 합이 부모요소보다 커지면 줄바꿈처리*/
+.flex-wrap {
+  flex-wrap: wrap;
+}
+/* 기본값 - 한줄에 요소를 모두 표현 */
+.flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+.flex-1 {
+  flex: 1 1 0%;
+} /* 남는 공간을 균등하게 차지 */
+.flex-auto {
+  flex: 1 1 auto;
+}
+.flex-none {
+  flex: none;
+} /* 늘어나거나 줄어들지 않음 */
+.shrink-0 {
+  flex-shrink: 0;
+} /* 자식이 찌그러지지 않게 고정 (가로 스크롤 카드 등에 필수) */
+.grow-0 {
+  flex-grow: 0;
+}
+
+.flex-2 {
+  flex: 1 1 300px;
+  /*
+  플렉스 상자의 각 아이템들에 적용 
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 300px; 
+  */
+}
+/* justify-content (가로 정렬, flex-direction:row 기준) */
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-around {
+  justify-content: space-around;
+}
+.justify-evenly {
+  justify-content: space-evenly;
+}
+
+/* align-items (세로 정렬, flex-direction:row 기준) */
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-stretch {
+  align-items: stretch;
+}
+.items-baseline {
+  align-items: baseline;
+}
+
+/* 자기 자신만 다르게 정렬하고 싶을 때 */
+.self-start {
+  align-self: flex-start;
+}
+.self-center {
+  align-self: center;
+}
+.self-end {
+  align-self: flex-end;
+}
+
+/* 정중앙 정렬 (자주 쓰는 조합을 한 줄로) */
+.center-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* gap: 자식 요소 사이 간격 (margin보다 관리하기 쉬움) */
+.gap-0 {
+  gap: var(--space-0);
+}
+.gap-1 {
+  gap: var(--space-1);
+}
+.gap-2 {
+  gap: var(--space-2);
+}
+.gap-3 {
+  gap: var(--space-3);
+}
+.gap-4 {
+  gap: var(--space-4);
+}
+.gap-5 {
+  gap: var(--space-5);
+}
+.gap-6 {
+  gap: var(--space-6);
+}
+
+/* ============================================================
+   6. grid — 격자형 레이아웃이 필요할 때
+   ============================================================ */
+.grid-cols-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid-cols-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+.col-span-2 {
+  grid-column: span 2;
+}
+.col-span-3 {
+  grid-column: span 3;
+}
+
+/* ============================================================
+   7. 여백 (margin / padding)
+   스케일: 0=0, 1=4px, 2=8px, 3=12px, 4=16px, 5=24px, 6=32px, 7=48px
+   ============================================================ */
+/* margin: 전체 */
+/*
+ m- 4방향 모두 
+ mt mb ml mr - 한방향씩 
+ my mz - 상하 좌우
+*/
+.m-0 {
+  margin: var(--space-0);
+}
+.m-1 {
+  margin: var(--space-1);
+}
+.m-2 {
+  margin: var(--space-2);
+}
+.m-3 {
+  margin: var(--space-3);
+}
+.m-4 {
+  margin: var(--space-4);
+}
+.m-5 {
+  margin: var(--space-5);
+}
+.m-6 {
+  margin: var(--space-6);
+}
+.m-7 {
+  margin: var(--space-7);
+}
+.m-auto {
+  margin: auto;
+}
+
+.m-center {
+  margin: 0px auto;
+}
+
+/* margin: 방향별 (t=top, b=bottom, l=left, r=right) */
+.mt-0 {
+  margin-top: var(--space-0);
+}
+.mt-1 {
+  margin-top: var(--space-1);
+}
+.mt-2 {
+  margin-top: var(--space-2);
+}
+.mt-3 {
+  margin-top: var(--space-3);
+}
+.mt-4 {
+  margin-top: var(--space-4);
+}
+.mt-5 {
+  margin-top: var(--space-5);
+}
+.mt-6 {
+  margin-top: var(--space-6);
+}
+.mt-7 {
+  margin-top: var(--space-7);
+}
+.mt-auto {
+  margin-top: auto;
+}
+
+.mb-0 {
+  margin-bottom: var(--space-0);
+}
+.mb-1 {
+  margin-bottom: var(--space-1);
+}
+.mb-2 {
+  margin-bottom: var(--space-2);
+}
+.mb-3 {
+  margin-bottom: var(--space-3);
+}
+.mb-4 {
+  margin-bottom: var(--space-4);
+}
+.mb-5 {
+  margin-bottom: var(--space-5);
+}
+.mb-6 {
+  margin-bottom: var(--space-6);
+}
+.mb-7 {
+  margin-bottom: var(--space-7);
+}
+
+.ml-0 {
+  margin-left: var(--space-0);
+}
+.ml-1 {
+  margin-left: var(--space-1);
+}
+.ml-2 {
+  margin-left: var(--space-2);
+}
+.ml-3 {
+  margin-left: var(--space-3);
+}
+.ml-4 {
+  margin-left: var(--space-4);
+}
+.ml-5 {
+  margin-left: var(--space-5);
+}
+.ml-auto {
+  margin-left: auto;
+} /* flex 안에서 오른쪽으로 밀어낼 때 자주 씀 */
+
+.mr-0 {
+  margin-right: var(--space-0);
+}
+.mr-1 {
+  margin-right: var(--space-1);
+}
+.mr-2 {
+  margin-right: var(--space-2);
+}
+.mr-3 {
+  margin-right: var(--space-3);
+}
+.mr-4 {
+  margin-right: var(--space-4);
+}
+.mr-5 {
+  margin-right: var(--space-5);
+}
+.mr-auto {
+  margin-right: auto;
+}
+
+/* margin: 가로(x) / 세로(y) 동시에 */
+.mx-0 {
+  margin-left: var(--space-0);
+  margin-right: var(--space-0);
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.mx-1 {
+  margin-left: var(--space-1);
+  margin-right: var(--space-1);
+}
+.mx-2 {
+  margin-left: var(--space-2);
+  margin-right: var(--space-2);
+}
+.mx-3 {
+  margin-left: var(--space-3);
+  margin-right: var(--space-3);
+}
+.mx-4 {
+  margin-left: var(--space-4);
+  margin-right: var(--space-4);
+}
+.my-0 {
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-0);
+}
+.my-1 {
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+.my-2 {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.my-3 {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.my-4 {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* padding: 전체 */
+.p-0 {
+  padding: var(--space-0);
+}
+.p-1 {
+  padding: var(--space-1);
+}
+.p-2 {
+  padding: var(--space-2);
+}
+.p-3 {
+  padding: var(--space-3);
+}
+.p-4 {
+  padding: var(--space-4);
+}
+.p-5 {
+  padding: var(--space-5);
+}
+.p-6 {
+  padding: var(--space-6);
+}
+.p-7 {
+  padding: var(--space-7);
+}
+
+/* padding: 방향별 */
+.pt-0 {
+  padding-top: var(--space-0);
+}
+.pt-1 {
+  padding-top: var(--space-1);
+}
+.pt-2 {
+  padding-top: var(--space-2);
+}
+.pt-3 {
+  padding-top: var(--space-3);
+}
+.pt-4 {
+  padding-top: var(--space-4);
+}
+.pt-5 {
+  padding-top: var(--space-5);
+}
+
+.pb-0 {
+  padding-bottom: var(--space-0);
+}
+.pb-1 {
+  padding-bottom: var(--space-1);
+}
+.pb-2 {
+  padding-bottom: var(--space-2);
+}
+.pb-3 {
+  padding-bottom: var(--space-3);
+}
+.pb-4 {
+  padding-bottom: var(--space-4);
+}
+.pb-5 {
+  padding-bottom: var(--space-5);
+}
+
+.pl-0 {
+  padding-left: var(--space-0);
+}
+.pl-1 {
+  padding-left: var(--space-1);
+}
+.pl-2 {
+  padding-left: var(--space-2);
+}
+.pl-3 {
+  padding-left: var(--space-3);
+}
+.pl-4 {
+  padding-left: var(--space-4);
+}
+.pl-5 {
+  padding-left: var(--space-5);
+}
+
+.pr-0 {
+  padding-right: var(--space-0);
+}
+.pr-1 {
+  padding-right: var(--space-1);
+}
+.pr-2 {
+  padding-right: var(--space-2);
+}
+.pr-3 {
+  padding-right: var(--space-3);
+}
+.pr-4 {
+  padding-right: var(--space-4);
+}
+.pr-5 {
+  padding-right: var(--space-5);
+}
+
+/* padding: 가로(x) / 세로(y) 동시에 */
+.px-0 {
+  padding-left: var(--space-0);
+  padding-right: var(--space-0);
+}
+.px-1 {
+  padding-left: var(--space-1);
+  padding-right: var(--space-1);
+}
+.px-2 {
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+}
+.px-3 {
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+.px-4 {
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+.px-5 {
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+.py-0 {
+  padding-top: var(--space-0);
+  padding-bottom: var(--space-0);
+}
+.py-1 {
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+}
+.py-2 {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+.py-3 {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+.py-4 {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+.py-5 {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+/* ============================================================
+   8. 텍스트
+   ============================================================ */
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+
+.fw-normal {
+  font-weight: 400;
+}
+.fw-medium {
+  font-weight: 500;
+}
+.fw-bold {
+  font-weight: 700;
+}
+
+.fs-xs {
+  font-size: 0.75rem;
+} /* 12px */
+.fs-sm {
+  font-size: 0.875rem;
+} /* 14px */
+.fs-base {
+  font-size: 1rem;
+} /* 16px */
+.fs-lg {
+  font-size: 1.125rem;
+} /* 18px */
+.fs-xl {
+  font-size: 1.5rem;
+} /* 24px */
+.fs-2xl {
+  font-size: 2rem;
+} /* 32px */
+.fs-3xl {
+  font-size: 2.5rem;
+} /* 40px */
+
+.truncate {
+  /* 한 줄로 자르고 ...으로 표시 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   9. 색 (텍스트 색 / 배경색)
+   ============================================================ */
+.text-primary {
+  color: var(--primary);
+}
+.text-secondary {
+  color: var(--secondary);
+}
+.text-accent {
+  color: var(--accent);
+}
+.text-dark {
+  color: var(--dark);
+}
+.text-gray {
+  color: var(--gray);
+}
+.text-white {
+  color: var(--white);
+}
+.text-danger {
+  color: var(--danger);
+}
+.text-success {
+  color: var(--success);
+}
+.text-ff {
+  color: var(--ff);
+}
+
+/* 변수를 이용해서 값을 정의 
+  var(--)
+*/
+.bg-primary {
+  background-color: var(--primary);
+}
+.bg-secondary {
+  background-color: var(--secondary);
+}
+.bg-accent {
+  background-color: var(--accent);
+}
+.bg-dark {
+  background-color: var(--dark);
+}
+.bg-light {
+  background-color: var(--light);
+}
+.bg-gray {
+  background-color: var(--gray);
+}
+.bg-white {
+  background-color: var(--white);
+}
+.bg-danger {
+  background-color: var(--danger);
+}
+.bg-success {
+  background-color: var(--success);
+}
+.bg-transparent {
+  background-color: transparent;
+}
+/* 
+1. 변수를 만들기 - :root에 --변수명: red; 등록
+2. 변수를 사용하기 위해서 클래스로 등록
+3. 클래스 적용
+*/
+.bg-ff {
+  background-color: var(--ff);
+}
+
+/* ============================================================
+   10. 테두리 / 둥글기
+   ============================================================ */
+.border {
+  border: 1px solid var(--gray-light);
+}
+.border-0 {
+  border: none;
+}
+.border-t {
+  border-top: 1px solid var(--gray-light);
+}
+.border-b {
+  border-bottom: 1px solid var(--gray-light);
+}
+.border-primary {
+  border-color: var(--primary);
+}
+
+.border-left-2 {
+  border-left: var(--space-2) solid var(--navy) !important;
+}
+
+.rounded-none {
+  border-radius: 0;
+}
+.rounded-sm {
+  border-radius: 4px;
+}
+.rounded {
+  border-radius: 8px;
+}
+.rounded-lg {
+  border-radius: 16px;
+}
+.rounded-xl {
+  border-radius: 24px;
+}
+.rounded-full {
+  border-radius: 9999px;
+} /* 원형 / 알약 모양 버튼에 사용 */
+
+/* ============================================================
+   11. position
+   ============================================================ */
+.pos-static {
+  position: static;
+}
+.pos-relative {
+  position: relative;
+}
+.pos-absolute {
+  position: absolute;
+}
+.pos-fixed {
+  position: fixed;
+}
+.pos-sticky {
+  position: sticky;
+}
+
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.top-0 {
+  top: 0;
+}
+.right-0 {
+  right: 0;
+}
+.bottom-0 {
+  bottom: 0;
+}
+.left-0 {
+  left: 0;
+}
+
+.z-0 {
+  z-index: 0;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-20 {
+  z-index: 20;
+}
+.z-50 {
+  z-index: 50;
+}
+.z-100 {
+  z-index: 100;
+}
+
+/* ============================================================
+   12. 기타 자주 쓰는 것들
+   ============================================================ */
+/* 그림자 */
+.shadow-sm {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.shadow {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.shadow-lg {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+/* overflow */
+/* 부모요소 밖으로 나가면 숨김처리 */
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-auto {
+  overflow: auto;
+}
+.overflow-scroll {
+  overflow: scroll;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+/* 커서 */
+.cursor-pointer {
+  cursor: pointer;
+}
+.cursor-default {
+  cursor: default;
+}
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+/* 부드러운 전환 (hover 효과 등에 이 클래스만 추가하면 됨) */
+.transition {
+  transition: all 0.2s ease;
+}
+.transition-fast {
+  transition: all 0.15s ease;
+}
+.transition-slow {
+  transition: all 0.4s ease;
+}
+
+/* object-fit (이미지/영상 비율 유지) */
+/* 영역을 가득 채움 - 이미지 잘림현상 */
+.object-cover {
+  object-fit: cover;
+}
+/* 빈 공간 발생 */
+.object-contain {
+  object-fit: contain;
+}
+
+/* 접근성: 화면엔 안 보이지만 스크린리더는 읽을 수 있게 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+select {
+  padding: 0px 14px;
+  height: 40px;
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  appearance: none; /* 브라우저 기본 화살표 제거 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E6E85' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 32px; /* 화살표 아이콘 공간 확보 */
+}
+
+option {
+  color: #1a1a2e;
+  background-color: #ffffff; /* 이 정도는 대부분 브라우저에서 먹힘 */
+}
+
+input {
+  /* 
+  단축속성 : 여러개의 속성을 한번에 정의 
+  선의두께, 선의 모양, 색상(기본-검정)
+  */
+  border: 1px solid var(--gray);
+  height: 40px;
+  padding-left: 10px;
+  border-radius: 8px;
+}
+
+button {
+  background-color: var(--navy);
+  border-radius: 8px;
+  color: var(--white);
+  padding: 7px 20px;
+}
+
+.badge {
+  background-color: var(--dark);
+  border-radius: 5px;
+  padding: 2px 5px;
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+.title {
+  margin-top: 40px;
+  padding: 20px 0px;
+  font-size: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border: 1px solid;
+  border-collapse: collapse;
+  margin: 0px 20px;
+}
+
+td,
+th {
+  border: 1px solid;
+}
+
+tr {
+  border-bottom: 1px solid;
+  padding: 10px;
+  /* padding-left: 20px; */
+}
+
+thead tr,
+thead th {
+  background-color: var(--dark);
+  color: var(--white);
+  padding: 10px;
+  text-align: left;
+}

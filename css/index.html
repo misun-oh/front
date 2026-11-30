@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>basic.css 종합 실습</title>
+    <!-- basic.css 연결 (폴더 위치에 맞게 경로 확인) -->
+    <link rel="stylesheet" href="css/basic.css" />
+  </head>
+  <body class="bg-light text-dark min-h-screen">
+    <!-- 1. 상단 네비게이션 헤더 -->
+    <header
+      class="bg-white border-b shadow-sm px-5 py-3 d-flex justify-between items-center pos-sticky top-0 z-10"
+    >
+      <div class="d-flex items-center gap-3">
+        <span class="fs-xl fw-bold text-ff">DEV ACADEMY</span>
+        <span class="badge">관리자 모드</span>
+      </div>
+      <div class="d-flex items-center gap-3">
+        <span class="fs-sm text-gray">오미선 강사님</span>
+        <button type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <!-- 2. 메인 컨테이너 -->
+    <main class="max-w-lg mx-auto my-6 px-4">
+      <!-- 섹션 타이틀 -->
+      <div class="mb-4">
+        <h1 class="fs-2xl fw-bold">수강생 출결 및 현황</h1>
+        <p class="fs-sm text-gray mt-1">
+          basic.css 유틸리티 클래스만으로 구성한 대시보드입니다.
+        </p>
+      </div>
+
+      <!-- 3. 요약 카드 (3열 Grid) -->
+      <section class="d-grid grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded shadow-sm border-left-2">
+          <p class="fs-sm text-gray fw-medium">전체 수강생</p>
+          <p class="fs-2xl fw-bold text-primary mt-2">28명</p>
+        </div>
+        <div class="bg-white p-5 rounded shadow-sm border">
+          <p class="fs-sm text-gray fw-medium">금일 출석</p>
+          <p class="fs-2xl fw-bold text-success mt-2">26명</p>
+        </div>
+        <div class="bg-white p-5 rounded shadow-sm border">
+          <p class="fs-sm text-gray fw-medium">결석 / 지각</p>
+          <p class="fs-2xl fw-bold text-danger mt-2">2명</p>
+        </div>
+      </section>
+
+      <!-- 4. 검색 및 신규 등록 폼 -->
+      <section class="bg-white p-5 rounded shadow-sm mt-5">
+        <h2 class="fs-lg fw-bold mb-3">수강생 검색 및 빠른 등록</h2>
+        <form class="d-flex flex-wrap justify-between items-center gap-3">
+          <div class="d-flex items-center gap-2 flex-1">
+            <select name="course">
+              <option value="">전체 과정</option>
+              <option value="frontend">프론트엔드 기초</option>
+              <option value="java">Java 풀스택</option>
+            </select>
+            <input
+              type="text"
+              placeholder="이름을 입력하세요"
+              class="w-300px"
+            />
+            <button type="submit">조회</button>
+          </div>
+          <button type="button" class="bg-secondary">+ 신규 등록</button>
+        </form>
+      </section>
+
+      <!-- 5. 수강생 목록 테이블 -->
+      <section class="bg-white p-5 rounded shadow-sm mt-5 overflow-x-auto">
+        <div class="d-flex justify-between items-center mb-4">
+          <h2 class="fs-lg fw-bold">수강생 목록</h2>
+          <span class="fs-xs text-gray">최근 업데이트: 오늘</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>번호</th>
+              <th>이름</th>
+              <th>수강 과정</th>
+              <th>출결 상태</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3">1</td>
+              <td class="p-3 fw-bold">김민준</td>
+              <td class="p-3">프론트엔드 기초</td>
+              <td class="p-3"><span class="badge bg-success">출석</span></td>
+              <td class="p-3">
+                <span class="text-primary cursor-pointer fs-sm">상세보기</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-3">2</td>
+              <td class="p-3 fw-bold">이서연</td>
+              <td class="p-3">Java 풀스택</td>
+              <td class="p-3"><span class="badge bg-danger">결석</span></td>
+              <td class="p-3">
+                <span class="text-primary cursor-pointer fs-sm">상세보기</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-3">3</td>
+              <td class="p-3 fw-bold">박지훈</td>
+              <td class="p-3">프론트엔드 기초</td>
+              <td class="p-3"><span class="badge">병가</span></td>
+              <td class="p-3">
+                <span class="text-primary cursor-pointer fs-sm">상세보기</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
