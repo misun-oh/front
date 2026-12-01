@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      * {
+        margin: 0px;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* 디바이스의 크기를 기준으로 100vw, 100vh */
+        height: 100vh;
+        /* background-color: rgb(66, 63, 58); */
+      }
+
+      body {
+        /* 배경이미지 삽입 */
+        /* 패럴랙스 : 텍스트나 콘텐츠만 배경위를 지나 감 - 배경이미지 고정 */
+        /* fixed + cover 함께 적용하면 body의 전체 높이가 아니라 현재 브라우져의 창의 크기로 적용 */
+        /* fixed : 요소의 위치를 고정 */
+        background: url(/img/bg.png) no-repeat left top fixed;
+        background-size: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <input type="button" value="눌러주세요!" />
+    </div>
+    <div class="container">두번째 박스</div>
+  </body>
+</html>

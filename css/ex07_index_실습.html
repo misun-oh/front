@@ -9,7 +9,7 @@
   </head>
   <body>
     <!-- 1. 상단 네비게이션 헤더 -->
-    <header>
+    <header class="d-flex justify-between">
       <div>
         <span>DEV ACADEMY</span>
         <span>관리자 모드</span>
@@ -25,9 +25,7 @@
       <!-- 섹션 타이틀 -->
       <div>
         <h1>수강생 출결 및 현황</h1>
-        <p>
-          basic.css 유틸리티 클래스만으로 구성한 대시보드입니다.
-        </p>
+        <p>basic.css 유틸리티 클래스만으로 구성한 대시보드입니다.</p>
       </div>
 
       <!-- 3. 요약 카드 (3열 Grid) -->
@@ -56,10 +54,7 @@
               <option value="frontend">프론트엔드 기초</option>
               <option value="java">Java 풀스택</option>
             </select>
-            <input
-              type="text"
-              placeholder="이름을 입력하세요"
-            />
+            <input type="text" placeholder="이름을 입력하세요" />
             <button type="submit">조회</button>
           </div>
           <button type="button">+ 신규 등록</button>

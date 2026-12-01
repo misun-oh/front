@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS 기초 복습 문제</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: #172033;
+        background: #e9edf2;
+        font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+        font-size: 10pt;
+        line-height: 1.48;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 14mm 16mm 13mm;
+        margin: 0 auto 8mm;
+        background: #fff;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-child { page-break-after: auto; break-after: auto; }
+      .topline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 3mm;
+        border-bottom: 1px solid #d5dbe4;
+        color: #526076;
+        font-size: 8pt;
+      }
+      h1 { margin: 9mm 0 2mm; color: #182b55; font-size: 23pt; line-height: 1.2; }
+      .subtitle { margin: 0 0 5mm; color: #53637b; font-size: 10pt; }
+      .student-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 5mm;
+        margin: 5mm 0 6mm;
+        padding: 4mm;
+        border: 1px solid #cbd4e1;
+        border-radius: 2mm;
+        font-size: 9pt;
+      }
+      .blank {
+        display: inline-block;
+        min-width: 30mm;
+        height: 5mm;
+        margin-left: 2mm;
+        border-bottom: 1px solid #8793a5;
+        vertical-align: bottom;
+      }
+      .instructions {
+        margin: 0 0 5mm;
+        padding: 3mm 4mm;
+        background: #f2f5fa;
+        color: #35435a;
+        font-size: 8.5pt;
+      }
+      .section-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 5mm 0 4mm;
+        padding-bottom: 2mm;
+        border-bottom: 2px solid #304f9a;
+      }
+      .section-title h2 { margin: 0; color: #203d7b; font-size: 15pt; }
+      .section-title span { color: #64728a; font-size: 8pt; }
+      .question {
+        margin: 0 0 4mm;
+        padding: 0 0 3mm;
+        border-bottom: 1px solid #e1e6ed;
+        break-inside: avoid;
+      }
+      .q-title { margin: 0 0 1.5mm; font-weight: 700; }
+      .q-num {
+        display: inline-block;
+        min-width: 9mm;
+        color: #244b9a;
+        font-weight: 700;
+      }
+      .points { float: right; color: #66748a; font-size: 8pt; font-weight: 400; }
+      .choices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1mm 5mm;
+        margin-left: 9mm;
+        color: #344158;
+        font-size: 9pt;
+      }
+      .code {
+        margin: 2mm 0 2mm 9mm;
+        padding: 2.5mm 3mm;
+        border-left: 2px solid #5170b7;
+        background: #f3f5f9;
+        color: #233149;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 8.3pt;
+        line-height: 1.4;
+        white-space: pre-wrap;
+      }
+      .answer-lines {
+        margin: 2mm 0 0 9mm;
+        height: 34mm;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 6mm,
+          #cfd6e0 6mm,
+          #cfd6e0 6.2mm
+        );
+      }
+      .answer-lines.tall { height: 48mm; }
+      .answer-lines.x-tall { height: 62mm; }
+      .answer-area {
+        margin: 2mm 0 0 9mm;
+        min-height: 36mm;
+        border: 1px solid #cfd6e0;
+        border-radius: 1mm;
+      }
+      .answer-area.tall { min-height: 66mm; }
+      .page-note {
+        position: absolute;
+        right: 16mm;
+        bottom: 7mm;
+        color: #778398;
+        font-size: 8pt;
+      }
+      @media screen { .page { box-shadow: 0 2mm 8mm #26334a22; } }
+    </style>
+  </head>
+  <body>
+    <section class="page">
+      <div class="topline"><span>웹 프론트엔드 · CSS</span><span>복습 및 평가</span></div>
+      <h1>CSS 기초 복습 문제</h1>
+      <p class="subtitle">CSS 사용자 정의 속성(CSS 변수) · basic.css 유틸리티 클래스</p>
+      <div class="student-info">
+        <div>이름<span class="blank"></span></div>
+        <div>학번<span class="blank"></span></div>
+        <div>점수<span class="blank"></span> / 100</div>
+      </div>
+      <p class="instructions">총 15문항, 100점입니다. 쉬운 문제는 문항별 정답 하나를 고르고, 기본 주관식은 답안란에 핵심 내용을 작성하세요.</p>
+      <div class="section-title"><h2>Ⅰ. 쉬운 문제</h2><span>1~5번 · 각 2점</span></div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">1.</span>CSS 변수를 전역으로 선언하는 올바른 방법은 무엇인가요?<span class="points">2점</span></p>
+        <div class="choices"><div>① :root { primary-color: blue; }</div><div>② :root { --primary-color: blue; }</div><div>③ root { $primary-color: blue; }</div><div>④ :root { var(primary-color): blue; }</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">2.</span>선언한 <code>--main-color</code> 변수를 글자색에 사용하는 코드는 무엇인가요?<span class="points">2점</span></p>
+        <div class="choices"><div>① color: --main-color;</div><div>② color: var(--main-color);</div><div>③ color: $main-color;</div><div>④ --main-color: color;</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">3.</span><code>--accent</code>가 정의되지 않은 경우 글자색을 검정으로 지정하는 코드는 무엇인가요?<span class="points">2점</span></p>
+        <div class="choices"><div>① color: var(--accent, black);</div><div>② color: fallback(--accent, black);</div><div>③ color: var(black, --accent);</div><div>④ color: --accent || black;</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">4.</span><code>:root</code>에 <code>--tone: skyblue</code>, <code>.card</code>에 <code>--tone: tomato</code>가 선언되어 있습니다. <code>.card</code> 안의 자식이 사용하는 값은?</p>
+        <div class="choices"><div>① 항상 skyblue</div><div>② tomato</div><div>③ 두 색이 섞인 값</div><div>④ 변수는 자식에게 상속되지 않음</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">5.</span>JavaScript로 루트 요소의 <code>--primary-color</code>를 <code>#e74c3c</code>로 바꾸는 메서드는?</p>
+        <div class="choices"><div>① document.documentElement.style.setProperty(...)</div><div>② getComputedStyle().setProperty(...)</div><div>③ document.root.changeVariable(...)</div><div>④ CSS.setVariable(...)</div></div>
+      </div>
+      <div class="page-note">CSS 기초 복습 문제 · 1 / 5</div>
+    </section>
+
+    <section class="page">
+      <div class="topline"><span>CSS 기초 복습 문제</span><span>Ⅰ. 쉬운 문제</span></div>
+      <div class="section-title"><h2>Ⅰ. 쉬운 문제 <small>(계속)</small></h2><span>6~10번 · 각 2점</span></div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">6.</span>부모 요소 너비의 50%를 차지하도록 하는 너비 클래스는 무엇인가요?<span class="points">2점</span></p>
+        <div class="choices"><div>① w-25</div><div>② w-50</div><div>③ w-150px</div><div>④ h-50</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">7.</span><code>gap-3</code>이 만드는 자식 요소 사이 간격은 얼마인가요?<span class="points">2점</span></p>
+        <div class="choices"><div>① 4px</div><div>② 8px</div><div>③ 12px</div><div>④ 16px</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">8.</span><code>d-flex justify-between items-center</code> 조합의 설명으로 알맞은 것은?</p>
+        <div class="choices"><div>① 요소를 숨기고 가운데 배치</div><div>② 가로 양끝에 배치하고 세로 중앙 정렬</div><div>③ 세로로 쌓고 가로 중앙 정렬</div><div>④ 그리드 2열로 나누고 위쪽 정렬</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">9.</span><code>p-4</code> 클래스가 적용하는 스타일은 무엇인가요?<span class="points">2점</span></p>
+        <div class="choices"><div>① 모든 방향 padding 16px</div><div>② 모든 방향 margin 16px</div><div>③ 왼쪽 padding 4px</div><div>④ 모든 방향 padding 4px</div></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">10.</span><code>fs-xl fw-bold text-primary</code> 클래스 조합의 효과는?</p>
+        <div class="choices"><div>① 작은 글자, 보통 굵기, 기본색</div><div>② 24px 글자, 굵게, 기본 강조색</div><div>③ 32px 글자, 얇게, 배경 강조색</div><div>④ 글자를 숨기고 기본 강조색 배경</div></div>
+      </div>
+      <div class="page-note">CSS 기초 복습 문제 · 2 / 5</div>
+    </section>
+
+    <section class="page">
+      <div class="topline"><span>CSS 기초 복습 문제</span><span>Ⅱ. 기본 주관식</span></div>
+      <div class="section-title"><h2>Ⅱ. 기본 주관식</h2><span>11~13번 · 각 16점</span></div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">11.</span>CSS 변수(사용자 정의 속성)가 무엇인지 설명하고, 여러 곳에서 같은 값을 사용할 때 얻는 장점 두 가지를 쓰세요.<span class="points">16점</span></p>
+        <div class="answer-lines x-tall"></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">12.</span><code>:root</code>에 <code>--brand-color</code>를 <code>#4361ee</code>로 선언하고, <code>.button</code>의 배경색에서 이 변수를 사용하는 CSS를 작성하세요.<span class="points">16점</span></p>
+        <div class="answer-lines tall"></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">13.</span>전역 변수와 특정 요소에 선언한 지역 변수의 적용 범위를 설명하세요. 지역에서 같은 이름으로 다시 선언하면 하위 요소에는 어떤 값이 적용되나요?<span class="points">16점</span></p>
+        <div class="answer-lines tall"></div>
+      </div>
+      <div class="page-note">CSS 기초 복습 문제 · 3 / 5</div>
+    </section>
+
+    <section class="page">
+      <div class="topline"><span>CSS 기초 복습 문제</span><span>Ⅱ. 기본 주관식 (계속)</span></div>
+      <div class="section-title"><h2>Ⅱ. 기본 주관식 <small>(계속)</small></h2><span>14~15번 · 각 16점</span></div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">14.</span><code>var()</code>의 fallback(대체) 값이 무엇인지 쓰고, 변수가 정의되지 않았을 때 파란색을 대체값으로 사용하는 CSS 선언을 작성하세요.<span class="points">16점</span></p>
+        <div class="answer-lines x-tall"></div>
+      </div>
+      <div class="question">
+        <p class="q-title"><span class="q-num">15.</span>CSS 변수와 Sass 변수의 차이를 실행 시점 관점에서 설명하세요. JavaScript로 루트 요소의 <code>--primary-color</code>를 <code>tomato</code>로 바꾸는 코드도 작성하세요.<span class="points">16점</span></p>
+        <div class="answer-lines x-tall"></div>
+      </div>
+      <div class="page-note">CSS 기초 복습 문제 · 4 / 5</div>
+    </section>
+
+    <section class="page">
+      <div class="topline"><span>CSS 기초 복습 문제</span><span>정답지</span></div>
+      <h1>정답지</h1>
+      <p class="subtitle">쉬운 문제 1~10번 · 기본 주관식 11~15번</p>
+      <div class="section-title"><h2>Ⅰ. 쉬운 문제 정답</h2><span>각 2점 · 총 20점</span></div>
+      <div class="question"><p class="q-title"><span class="q-num">1.</span>② · <code>:root</code>에 선언하는 변수는 <code>--</code>로 시작합니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">2.</span>② · <code>var(--main-color)</code>로 사용합니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">3.</span>① · <code>var(--accent, black)</code>의 두 번째 값은 fallback입니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">4.</span>② · <code>.card</code> 안의 자식은 지역 변수 <code>tomato</code>를 사용합니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">5.</span>① · 루트 요소의 인라인 스타일에 <code>style.setProperty()</code>를 사용합니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">6.</span>② · <code>w-50</code>은 너비 50%입니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">7.</span>③ · <code>gap-3</code>은 12px입니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">8.</span>② · 양끝 가로 배치와 세로 중앙 정렬입니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">9.</span>① · <code>p-4</code>는 상하좌우 padding 16px입니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">10.</span>② · 24px 굵은 글자에 기본 강조색을 적용합니다.</p></div>
+      <div class="section-title"><h2>Ⅱ. 기본 주관식 예시 답안</h2><span>11~15번 · 각 16점</span></div>
+      <div class="question"><p class="q-title"><span class="q-num">11.</span>CSS 변수는 반복 값을 이름으로 저장한 사용자 정의 속성입니다. 유지보수 용이, 디자인 일관성 유지를 설명하면 정답으로 인정합니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">12.</span><code>:root { --brand-color: #4361ee; } .button { background-color: var(--brand-color); }</code></p></div>
+      <div class="question"><p class="q-title"><span class="q-num">13.</span><code>:root</code>의 전역 변수는 문서 전체에 적용됩니다. 지역 변수는 선언한 요소와 하위 요소에 적용되며, 하위 요소는 지역 재정의 값을 사용합니다.</p></div>
+      <div class="question"><p class="q-title"><span class="q-num">14.</span>fallback은 변수를 사용할 수 없을 때 대신 사용할 값입니다. 예: <code>color: var(--accent, blue);</code></p></div>
+      <div class="question"><p class="q-title"><span class="q-num">15.</span>CSS 변수는 브라우저에서 실시간으로 바뀌고 Sass 변수는 컴파일 시 고정됩니다. 예: <code>document.documentElement.style.setProperty('--primary-color', 'tomato');</code></p></div>
+      <div class="page-note">정답지 · 5 / 5</div>
+    </section>
+  </body>
+</html>

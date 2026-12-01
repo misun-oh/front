@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        background-color: #222;
+        color: #ccc;
+        border: 1px solid black;
+        margin-bottom: 10px;
+        width: 700px;
+
+        /* 플렉스 박스로 변경 */
+        display: flex;
+        /* 주축에 대한 정렬 */
+        justify-content: space-evenly;
+
+        height: 100px;
+      }
+      .box {
+        background-color: bisque;
+        color: #222;
+
+        width: 80px;
+        margin: 5px;
+        text-align: center;
+      }
+      #opt1 {
+        height: 500px;
+        flex-direction: column;
+        /* justify-content: center; */
+        justify-content: space-around;
+        /* align-items: center; */
+        align-items: end;
+      }
+      #opt2 {
+        flex-direction: column-reverse;
+        overflow: hidden;
+      }
+      #opt3 {
+        /* 기본값 */
+        flex-direction: row;
+        justify-content: end;
+      }
+      #opt4 {
+        flex-direction: row-reverse;
+        justify-content: end;
+        /* 교차축에 대한 정렬 */
+        align-items: baseline;
+      }
+      #box1 {
+        align-self: flex-start;
+      }
+      #box2 {
+        align-self: flex-end;
+      }
+    </style>
+    <link rel="stylesheet" href="/css/css/basic.css" />
+  </head>
+  <body>
+    (div.container>(div.box>p{$})*3)*4
+    <div class="container" id="opt1">
+      <div class="box">
+        <p>1</p>
+      </div>
+      <div class="box">
+        <p>2</p>
+      </div>
+      <div class="box">
+        <p>3</p>
+      </div>
+    </div>
+    <div class="container" id="opt2">
+      <div class="box">
+        <p>1</p>
+      </div>
+      <div class="box">
+        <p>2</p>
+      </div>
+      <div class="box">
+        <p>3</p>
+      </div>
+    </div>
+    <div class="container" id="opt3">
+      <div class="box h-25" id="box1">
+        <p>1</p>
+      </div>
+      <div class="box h-50" id="box2">
+        <p>2</p>
+      </div>
+      <div class="box h-75" id="box3">
+        <p>3</p>
+      </div>
+    </div>
+    <div class="container" id="opt4">
+      <div class="box h-25">
+        <p>1</p>
+      </div>
+      <div class="box h-50 fs-3xl">
+        <p>2</p>
+      </div>
+      <div class="box h-75">
+        <p>3</p>
+      </div>
+    </div>
+  </body>
+</html>
