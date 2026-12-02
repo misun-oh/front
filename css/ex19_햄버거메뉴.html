@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0px;
+        padding: 0px;
+        box-sizing: 0px;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        text-decoration: none;
+        color: black;
+      }
+
+      #site-header {
+        display: flex;
+        background-color: #333;
+        color: #fff;
+        justify-content: space-between;
+        position: relative;
+        height: 40px;
+        align-items: center;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 40px;
+        right: 0px;
+        border: 1px solid #333;
+        transform: translateX(100%);
+        transition: 0.5s;
+      }
+
+      .burger:hover + .nav-menu,  .nav-menu:hover{
+        transform: translateX(0%);
+      }
+      .burger {
+        font-size: 1.5rem;
+      }
+      a {
+        display: inline-block;
+        width: 100px;
+        height: 40px;
+        line-height: 40px;
+        background-color: #333;
+        color: #fff;
+        padding-left: 20px;
+      }
+      .submenu {
+        display: none;
+      }
+
+      .has-submenu::after {
+        content: " ▼";
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+    시멘틱 태그 - 태그이름만 봐도 어떤 역할을 하지 알수 있도록 이름을 지어줌
+      header nav main footer 
+    -->
+    <header id="site-header">
+      <div class="logo">🎬 무비 컬렉션</div>
+      <nav>
+        <div class="burger">≡</div>
+        <!-- ☰ 또는 ≡ (수학기호) -->
+        <ul class="nav-menu">
+          <!-- open은 JS가 붙임. HTML에 미리 쓰지 않기! -->
+          <li><a href="#">홈</a></li>
+          <li>
+            <a href="#" class="has-submenu">장르</a>
+            <ul class="submenu">
+              <li><a href="#">액션</a></li>
+              <li><a href="#">로맨스</a></li>
+              <li><a href="#">SF</a></li>
+            </ul>
+          </li>
+          <li><a href="#">랭킹</a></li>
+          <li><a href="#" class="btn-signup">회원가입</a></li>
+        </ul>
+      </nav>
+    </header>
+  </body>
+</html>
