@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/ex17_모달창.css" />
+    <!-- <link rel="stylesheet" href="/css/css/basic.css" /> -->
+  </head>
+  <body>
+    <!-- 모달을 여는 버튼 -->
+    <button id="loginTrigger">로그인</button>
+
+    <!-- 평소엔 숨겨져 있는 백드롭 + 모달 -->
+    <!-- class속성을 여러개 적용 할 경우, 띄어쓰기를 이용해서 연결 -->
+    <div class="modal-backdrop show" id="modalBackdrop">
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button class="modal-close" id="modalClose" aria-label="닫기">
+          &times;
+        </button>
+        <h3 id="modalTitle">로그인</h3>
+        <h6 id="modalContent" class="mb-20">이메일과 비밀번호를 입력하세요</h6>
+        <form id="loginForm">
+          <!-- 인라인 속성을 가지고 있는 요소는 마진/패딩 값을 가질수 없다 -->
+          <label for="email">이메일</label>
+          <input type="email" id="email" required />
+
+          <label for="password">비밀번호</label>
+          <input type="password" id="password" required />
+
+          <button type="submit" class="btn w-100 border-none h-30px fs-large">
+            로그인
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
