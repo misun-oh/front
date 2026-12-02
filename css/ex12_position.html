@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .img {
+        float: left;
+      }
+      .box {
+        width: 300px;
+        height: 100px;
+        background-color: beige;
+        overflow: hidden;
+        border: 1px solid black;
+      }
+      #box1 {
+        position: fixed;
+        bottom: 100px;
+        right: 100px;
+        background-color: red;
+      }
+
+      #box2 {
+        /* 기준상자 */
+        position: relative;
+        top: 100px;
+        width: 500px;
+      }
+      #box2 img {
+        width: 100%;
+      }
+      #box2 p {
+        /* position속성의 기본값은 static 이다
+          순서대로 위치를 정한다!!
+
+          absolute - 기준상자(body)로 부터 위치를 정한다
+          relative - 자기 위치를 기준으로 자리를 잡는다
+          fixed - body를 기준으로 고정된 위치를 잡는다 -퀵메뉴
+        */
+        /* 상위요소 중 relative 요소가 있으면 그 상자를 기준으로 없으면 body를 기준으로 위치를 잡는다 */
+        position: absolute;
+        bottom: 100px;
+        /* background-color: black; */
+        font-weight: 800;
+        color: #eee;
+        text-align: center;
+        width: 100%;
+        font-size: 2rem;
+        background-color: #ccc;
+      }
+
+      .container {
+        border: 3px dotted red;
+        height: 100px;
+        width: 700px;
+        display: flex;
+      }
+
+      .position {
+        width: 50px;
+        height: 50px;
+        background-color: aqua;
+        border: 1px solid black;
+      }
+
+      #id1 {
+        position: absolute;
+        /* 양수 : 아래쪽으로 오른쪽으로 */
+        /* 음수 : 위쪽으로 왼쪽으로 */
+        /* top: -10px;
+        left: 0px; */
+
+        right: -10px;
+        bottom: 100px;
+        z-index: 999;
+      }
+
+      #id2 {
+        /* 기준 박스로 사용이 가능 */
+        position: relative;
+        top: 10px;
+        left: 10px;
+      }
+
+      #id3 {
+        position: absolute;
+        top: 10px;
+      }
+      #id4 {
+        position: fixed;
+        top: 0px;
+        right: 0px;
+      }
+    </style>
+  </head>
+  <body>
+    div.position#id${$}*4
+    <div class="container">
+      <div class="position" id="id1">1</div>
+      <div class="position" id="id2">
+        2
+        <div class="position" id="id3">3</div>
+        <div class="position" id="id4">4</div>
+      </div>
+    </div>
+
+    <hr />
+    <h2>타이틀</h2>
+
+    <div id="box2">
+      <img src="/img/bear.png" alt="" />
+      <p>최고의 곰돌이</p>
+    </div>
+
+    <hr />
+
+    <div class="box" id="box1">
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore eum
+      nihil, qui, quidem eaque ipsum numquam cumque autem distinctio corporis
+      tempora exercitationem accusantium placeat impedit. Qui quos maiores
+      maxime amet? Nesciunt aut ipsa soluta vitae. A, sequi. Nisi ab, cum labore
+      sed nobis sint. Beatae ratione facere, blanditiis minus animi ex rem at
+      nihil repellat porro accusamus exercitationem dicta harum!
+    </div>
+    <div class="box">
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Hic, possimus
+      aliquam. Soluta minus accusamus repellendus. Perspiciatis sunt, ea
+      reprehenderit ad nostrum saepe cumque! Asperiores totam placeat cupiditate
+      hic accusantium suscipit.
+    </div>
+    <div class="box">
+      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Doloremque
+      fugiat explicabo saepe perferendis natus harum. Nisi dolor porro
+      asperiores nulla, vitae provident corrupti nobis dolorum, facilis optio,
+      quae quasi temporibus!
+    </div>
+    <div class="box">
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus ab
+      earum dicta dolorum maiores, repellat dolorem fugiat, dolor culpa natus
+      similique rerum atque facilis eligendi iste beatae modi amet sit!
+    </div>
+
+    <hr />
+
+    <img src="/img/bear.png" alt="" class="img" />
+    <!-- lorem : 더미 문자열 생성하기-->
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, ex
+    cupiditate unde assumenda officiis laboriosam? Dolorem quo illum neque
+    voluptatum, totam necessitatibus iusto, sunt explicabo aliquam, perferendis
+    modi incidunt? Eveniet. Officiis libero laudantium maiores id, commodi
+    corporis, non magnam cumque veniam dolores laborum at expedita in quia natus
+    recusandae assumenda corrupti dolorum sit quidem officia dolorem cupiditate
+    sed! Natus, officiis. Repudiandae eligendi quae voluptatum totam odit
+    quisquam culpa asperiores ipsa! Repellat alias earum suscipit assumenda quod
+    doloremque recusandae facere? Obcaecati quae, consequatur amet ipsum
+    pariatur commodi magni dolore ipsa voluptatem. Exercitationem facilis veniam
+    molestias ab libero nesciunt officia fugiat soluta sequi itaque officiis
+    voluptatum ipsum laudantium ullam corporis vitae incidunt eligendi totam,
+    quo magni? Tenetur repellat quos blanditiis? Temporibus, dolore! Aspernatur
+    officiis consequatur autem possimus soluta, temporibus error molestiae
+    fugiat quisquam, ea facilis provident ipsa blanditiis. Aperiam molestiae
+    itaque doloremque nihil non ducimus repudiandae ex at totam. Culpa, repellat
+    obcaecati! Doloribus dolor repellendus eius suscipit, velit reprehenderit
+    natus temporibus corporis amet quos facilis! Aspernatur minus laborum
+    dolores, quasi accusamus deleniti officia nihil excepturi animi at ex facere
+    quidem ipsam in! Ipsa aliquam optio voluptas nisi consectetur nulla ab,
+    aperiam ducimus voluptatibus esse dignissimos, repellendus rem praesentium
+    sequi reprehenderit vero repellat tempore quasi delectus. Necessitatibus at
+    harum dolor aliquid, voluptatum magni. Reprehenderit necessitatibus
+    asperiores cupiditate repellendus dolores, similique, sed perferendis, ipsam
+    quae eligendi ad nam voluptatem blanditiis doloribus libero optio aspernatur
+    aliquid neque magni cumque expedita. Ipsa atque excepturi fugit accusamus?
+    Nesciunt voluptas quos odio ducimus labore possimus dolorum eaque ad
+    repellendus autem in provident asperiores id suscipit reiciendis quaerat
+    consequuntur, dolor mollitia maiores eveniet fuga veritatis velit. Veniam,
+    aperiam cupiditate! Pariatur deserunt saepe eaque blanditiis doloremque
+    corporis quas voluptatibus, sapiente molestias necessitatibus cupiditate
+    explicabo magnam quibusdam cum dolor quae libero vitae neque? Quas similique
+    itaque, quibusdam ipsam esse expedita vero? Accusamus rerum quod reiciendis
+    qui unde aliquid distinctio quia et, at, asperiores minus laboriosam dolorem
+    veniam. Beatae voluptas aliquam cupiditate. Consequuntur quae velit ab
+    possimus atque dolor, tempora natus neque! Minus, veniam, dolore magni hic
+    atque a porro, animi veritatis saepe ex numquam nam. Repellat, similique,
+    cumque voluptatem iure autem temporibus eligendi velit harum laudantium
+    doloribus dolorem dolore error fuga. Ullam dolores soluta ipsa possimus
+    officia tenetur illum sit in suscipit ipsum, dolorem dolorum deserunt ipsam
+    culpa quae error voluptatibus labore repellendus voluptatum a, neque rerum.
+    At magni reiciendis laudantium. Reiciendis voluptatibus quasi dolor
+    voluptatum, provident consequuntur omnis, doloribus saepe debitis quibusdam
+    iste ullam! Esse, eligendi, ea quisquam fuga vel suscipit ad minima quam
+    nostrum perspiciatis obcaecati in cumque repellat? Provident temporibus
+    tempora minima laudantium! Praesentium optio minus beatae molestias sequi
+    illo deserunt dolorem est? Quidem tempore molestiae dolores minus molestias
+    nostrum assumenda odit dicta, voluptatum velit iusto voluptatibus eaque? Id
+    sapiente tempore beatae, nemo consectetur dolor eius. Officia, consequatur
+    beatae eligendi iste recusandae itaque saepe ipsum, quidem veritatis
+    suscipit dicta impedit ab dolore vel fugiat nihil optio atque laborum. Ipsa
+    fuga id nesciunt quod qui similique, facilis ratione neque sint nam.
+    Blanditiis atque natus ullam sed labore maxime assumenda at. Labore iure in
+    obcaecati recusandae porro hic commodi voluptatem. Dicta quidem optio vel
+    ut, in dolore repellat id! Quos totam, doloremque facilis a praesentium
+    voluptatem amet alias. Soluta neque optio vel perspiciatis, ea cumque
+    distinctio ipsum consequatur maxime fugit. Natus nihil aliquam dolorum,
+    officia exercitationem voluptate tempora perspiciatis molestiae eius
+    excepturi obcaecati ipsam non voluptatibus ad facere. Ducimus molestiae a
+    nobis ullam praesentium. Temporibus tempora qui perferendis necessitatibus
+    obcaecati. Dicta delectus dolore totam soluta dolor a aperiam est nam odio,
+    saepe inventore maiores, libero debitis consectetur error asperiores!
+    Excepturi quis aperiam voluptatibus. Natus quibusdam quaerat, minima
+    cupiditate laudantium iusto?
+  </body>
+</html>

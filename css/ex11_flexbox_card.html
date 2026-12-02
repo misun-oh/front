@@ -13,21 +13,24 @@
     />
     <style>
       .box {
-        width: 700px;
+        /* width: 700px; */
         display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-        border: 1px solid black;
+        /* flex-wrap: wrap; */
         gap: 10px;
+        padding: 10px;
+        border: 1px solid #999;
       }
       .card {
         /* flex-shrink: 0;
-        flex-grow: 1; */
-        flex: 1 1 200px;
+        flex-grow: 1;
+        flex-basis: 200px; */
+        /* grow, shrink, basis */
+        flex: 0 1 200px;
       }
     </style>
   </head>
   <body>
+    <h1>이미지 목록</h1>
     <div class="box">
       <!--카드 시작-->
       <div class="card" style="width: 18rem">

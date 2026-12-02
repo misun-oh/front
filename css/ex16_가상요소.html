@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS 가상 요소 실습</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: sans-serif;
+        line-height: 1.7;
+      }
+
+      .quote {
+        margin: 24px 0;
+        padding: 16px;
+        background: #f1f5f9;
+      }
+
+      /* TODO 1: .quote 앞에 여는 따옴표를 추가하세요. */
+      .quote::before {
+        /* 이스케이프문자(탈출문자) : 원래 역할에서 벗어나서 문자열로 사용할때 */
+        content: '" ';
+        font-size: 2rem;
+      }
+
+      .notice {
+        position: relative;
+        display: inline-block;
+        margin: 24px 0;
+        padding: 12px 16px;
+        background: #e0f2fe;
+        border-radius: 8px;
+      }
+
+      /* TODO 2: .notice 오른쪽 위에 알림 숫자 배지를 추가하세요. */
+      .notice::after {
+        /* 컨텐츠속성에 입력할 문자열을 작성 - 문자열은 쌍따옴표, 홑따옴표로 감싼다!!!! */
+        content: "3";
+        /* 기준으로부터 위치를 정하는 속성 */
+        position: absolute;
+        border-radius: 50%;
+        right: -10px;
+        top: -10px;
+        width: 20px;
+        height: 20px;
+        line-height: 20px;
+        background-color: red;
+      }
+      input {
+        display: block;
+        width: 100%;
+        margin: 12px 0 24px;
+        padding: 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      .alarm {
+        background-color: black;
+        color: #fff;
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        text-align: center;
+        border-radius: 50%;
+        font-size: 2rem;
+      }
+
+      .alarm::after {
+        content: "3";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        line-height: 20px;
+        background-color: red;
+        font-size: 1rem;
+        border-radius: 50%;
+      }
+      /* TODO 3: placeholder 글자를 회색 이탤릭체로 바꾸세요. */
+      /* #email */
+      [type="email"]::placeholder {
+        font-style: italic;
+        color: #ccc;
+      }
+
+      .intro {
+        max-width: 38em;
+      }
+
+      /* TODO 4: .intro의 첫 줄만 굵고 파란색으로 표시하세요. */
+      .intro::first-letter {
+        color: blue;
+        font-weight: 900;
+        font-size: 3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>가상 요소 연습</h1>
+
+    <h2>1. 인용문 장식</h2>
+    <p class="quote">작은 변화가 큰 차이를 만듭니다.</p>
+
+    <h2>2. 알림 배지</h2>
+    <button class="notice" type="button" aria-label="알림 3개">알림</button>
+
+    <!-- 부트스트랩 아이콘 : 아이콘을 사용하기 위해 head영역에 CDN링크를 추가 합니다 -->
+    <div class="alarm"><i class="bi bi-bell-fill"></i></div>
+
+    <h2>3. 입력 안내 문구</h2>
+    <label for="email">이메일</label>
+    <input id="email" type="email" placeholder="이메일을 입력하세요" />
+
+    <h2>4. 문단 첫 줄 강조</h2>
+    <p class="intro">
+      가상 요소는 HTML에 별도의 태그를 추가하지 않고도 화면에 장식이나 콘텐츠를
+      더할 수 있습니다. 브라우저 창의 너비를 조절하면서 첫 줄로 인식되는 범위가
+      어떻게 바뀌는지 확인해 보세요.
+    </p>
+  </body>
+</html>
