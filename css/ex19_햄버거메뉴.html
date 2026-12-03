@@ -8,11 +8,13 @@
       * {
         margin: 0px;
         padding: 0px;
-        box-sizing: 0px;
+        box-sizing: border-box;
       }
+
       ul {
         list-style: none;
       }
+
       a {
         text-decoration: none;
         color: black;
@@ -30,34 +32,109 @@
 
       .nav-menu {
         position: absolute;
-        top: 40px;
+        /* 요소가 마진이나 보더에 의해서 떨어져 있는경우 화면이 깜빡하거나 
+        뒤로 이동하는 현상이 발생 하므로 
+        hover를 이용해서 이동 하는경우 두개의 요소를 연결해 주어야 한다
+        */
+        top: 37px;
+        /* 왼쪽에서 시작 할때*/
+        /* left: 0px; 
+        a태그의 width값을 100px로 변경
+        */
         right: 0px;
         border: 1px solid #333;
         transform: translateX(100%);
         transition: 0.5s;
       }
 
-      .burger:hover + .nav-menu,  .nav-menu:hover{
+      /* 여러개의 선택자를 이용해서 스타일을 적용
+        선택자, 선택자.....{}
+
+        .burger:hover 버거메뉴에 마우스가 올라간 상태
+        :hover 상태선택자
+        
+        + 인접형제 선택자
+
+        .burger:hover + .nav-menu :
+        버거메뉴에 마우스가 올라가면 네비메뉴에 스타일을 지정하겠다
+      */
+      .burger:hover + .nav-menu,
+      .nav-menu:hover {
+        /* 메뉴가 이동되에 화면에 나오는 역할 */
+        /* transform : 위치, 크기, 각도, 늘리기 */
         transform: translateX(0%);
       }
       .burger {
+        /*width: 100px;*/
         font-size: 1.5rem;
+        text-align: right;
       }
       a {
         display: inline-block;
+        /* 100% 안먹음 */
+        /*width: 100vw;*/
         width: 100px;
         height: 40px;
         line-height: 40px;
-        background-color: #333;
+        /*background-color:/#333;*/
         color: #fff;
         padding-left: 20px;
       }
       .submenu {
-        display: none;
+        /* 화면에서 요소를 숨길때 display, visibility 속성을 이용해서 요소를 숨길경우 
+          transition 속성이 적용이 안됨*/
+        /* display: none; */
+        max-height: 0px;
+        visibility: hidden;
       }
-
+      .has-submenu:hover + .submenu,
+      .submenu:hover {
+        max-height: 300px;
+        visibility: visible;
+      }
       .has-submenu::after {
         content: " ▼";
+      }
+
+      .submenu li {
+        padding-left: 20px;
+        background-color: #333;
+      }
+
+      /* 작은메뉴화면에서 패딩을 준 경우 */
+      .nav-menu {
+        width: 130px;
+        background-color: #333;
+      }
+
+      /* 가상요소 선택자 */
+      .submenu a::before {
+        content: " - ";
+      }
+
+      /* li태그에 백그라운드를 깔았다면 a 태그에는 배경색을 넣지 않아도 됨 */
+      .nav-menu > li:last-child > a {
+        /*.nav-menu > li:last-child >/a {*/
+        background-color: rgba(255, 36, 36, 0.959);
+        border-radius: 5px;
+      }
+
+      /*최소값 이상인 경우 미디어태그의 스타일을 지정*/
+      @media screen and (min-width: 780px) {
+        .burger {
+          display: none;
+        }
+        .nav-menu {
+          transform: translateX(0%);
+          display: flex;
+          width: max-content;
+          top: 0px;
+          border: none;
+        }
+        a {
+          width: fit-content;
+          padding: 0px 10px;
+        }
       }
     </style>
   </head>

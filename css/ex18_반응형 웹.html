@@ -9,18 +9,23 @@
         background-color: blue;
       }
 
-      @media screen and (min-width: 700px) {
+      /* 범위 겹침이 있는경우 마지막에 작성된 미디어쿼리가 적용!!!!*/
+      @media screen and (min-width: 1200px) {
+        /* 선택자의 명시도에 따라 미디어쿼리의 순서보다 선택자가 우선된다!!! */
+        #body {
+          background-color: yellow;
+        }
+      }
+
+      /* 단위, 띄어쓰기, 오타, 괄호-코드블럭 */
+      @media screen and (700px <= width < 1199px) {
+        /* @media screen and (min-width: 700px) { */
+        /* @media screen and (min-width: 700px) and (max-width:1199px) { */
         body {
           background-color: green;
         }
       }
-
-      @media screen and (min-width: 1200px) {
-        body {
-          background-color: yellow;
-        }
-      }
     </style>
   </head>
-  <body></body>
+  <body id="body"></body>
 </html>
