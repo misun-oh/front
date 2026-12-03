@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>width와 height, min/max 크기 비교 교안</title>
+    <style>
+      :root {
+        font-family: "맑은 고딕", sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+
+      h1,
+      h2,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 12px;
+        font-size: clamp(1.7rem, 4vw, 2.4rem);
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        font-size: 1.15rem;
+      }
+
+      .intro,
+      .hint {
+        color: #526078;
+        line-height: 1.7;
+      }
+
+      .panel,
+      .demo-card {
+        border: 1px solid #dce3ee;
+        border-radius: 14px;
+        background: white;
+        box-shadow: 0 5px 18px #1720330b;
+      }
+
+      .panel {
+        margin: 24px 0;
+        padding: 20px;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .control label {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: #365eea;
+      }
+
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+
+      .demo-card {
+        min-width: 0;
+        padding: 16px;
+      }
+
+      .demo-card h2 {
+        min-height: 2.4em;
+      }
+
+      .rule {
+        min-height: 3em;
+        margin-bottom: 14px;
+        color: #526078;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .box {
+        border: 3px solid #365eea;
+        border-radius: 10px;
+        background: #e9efff;
+      }
+
+      .box-content {
+        display: grid;
+        height: var(--content-height);
+        min-height: 60px;
+        place-items: center;
+        padding: 12px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #dce6ff,
+          #dce6ff 12px,
+          #edf2ff 12px,
+          #edf2ff 24px
+        );
+        color: #233d9b;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .box-height {
+        margin: 10px 0 0;
+        color: #34425b;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .width-box {
+        width: fit-content;
+        height: 140px;
+      }
+
+      .width-content {
+        width: var(--content-width);
+        height: 100%;
+        background: repeating-linear-gradient(
+          -45deg,
+          #dce6ff,
+          #dce6ff 12px,
+          #edf2ff 12px,
+          #edf2ff 24px
+        );
+        color: #233d9b;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      #fixedBox {
+        height: var(--limit-height);
+        overflow: auto;
+      }
+
+      #minBox {
+        min-height: var(--limit-height);
+      }
+
+      #maxBox {
+        max-height: var(--limit-height);
+        overflow: auto;
+      }
+
+      #fixedWidthBox {
+        width: var(--limit-width);
+        overflow: auto;
+      }
+
+      #minWidthBox {
+        min-width: var(--limit-width);
+      }
+
+      #maxWidthBox {
+        max-width: var(--limit-width);
+        overflow: auto;
+      }
+
+      .takeaways {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding-left: 22px;
+        line-height: 1.65;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: #edf1f8;
+        color: #263d87;
+      }
+
+      .note {
+        margin: 16px 0 0;
+        color: #526078;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 760px) {
+        .demo-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .demo-card h2,
+        .rule {
+          min-height: 0;
+        }
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 24px 14px 40px;
+        }
+
+        .controls {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>width와 height, min/max 크기 비교</h1>
+      <p class="intro">
+        슬라이더를 움직여 콘텐츠 크기와 기준 크기를 바꿔 보세요.
+        세 속성이 박스의 실제 너비와 높이에 어떤 차이를 만드는지 실시간으로 비교합니다.
+      </p>
+    </header>
+
+    <section class="panel" aria-labelledby="control-title">
+      <h2 id="control-title">실험 조건</h2>
+      <div class="controls">
+        <div class="control">
+          <label for="contentRange">
+            콘텐츠 높이
+            <output id="contentOutput" for="contentRange">160px</output>
+          </label>
+          <input
+            id="contentRange"
+            type="range"
+            min="60"
+            max="360"
+            value="160"
+          />
+        </div>
+        <div class="control">
+          <label for="limitRange">
+            기준 높이
+            <output id="limitOutput" for="limitRange">180px</output>
+          </label>
+          <input
+            id="limitRange"
+            type="range"
+            min="120"
+            max="260"
+            value="180"
+          />
+        </div>
+      </div>
+      <p class="note">
+        <strong>참고:</strong> <code>height</code> 자체는 스크롤을 만들지 않습니다.
+        기본값인 <code>overflow: visible</code>에서는 높이가 고정돼도 자식이
+        부모 박스 밖으로 넘쳐 보입니다. 이 교안의 <code>#fixedBox</code>와
+        <code>#maxBox</code>에는 <code>overflow: auto</code>를 별도로 지정했기
+        때문에 콘텐츠가 넘칠 때 스크롤이 생깁니다. 파란 줄무늬 영역이 콘텐츠이니
+        기준 높이보다 작을 때와 클 때를 비교해 보세요.
+      </p>
+    </section>
+
+    <main aria-live="polite">
+      <div class="demo-grid">
+        <section class="demo-card">
+          <h2><code>height</code>: 높이를 고정</h2>
+          <p class="rule">콘텐츠가 작아도 기준 높이, 커져도 기준 높이로 유지</p>
+          <div class="box" id="fixedBox">
+            <div class="box-content">콘텐츠 영역</div>
+          </div>
+          <p class="box-height" id="fixedHeight">실제 박스 높이: 180px</p>
+        </section>
+
+        <section class="demo-card">
+          <h2><code>min-height</code>: 최소 높이 보장</h2>
+          <p class="rule">기준 높이보다 작으면 기준 높이, 크면 콘텐츠에 맞게 확장</p>
+          <div class="box" id="minBox">
+            <div class="box-content">콘텐츠 영역</div>
+          </div>
+          <p class="box-height" id="minHeight">실제 박스 높이: 180px</p>
+        </section>
+
+        <section class="demo-card">
+          <h2><code>max-height</code>: 최대 높이 제한</h2>
+          <p class="rule">콘텐츠가 기준 높이보다 작으면 콘텐츠 높이, 크면 기준 높이</p>
+          <div class="box" id="maxBox">
+            <div class="box-content">콘텐츠 영역</div>
+          </div>
+          <p class="box-height" id="maxHeight">실제 박스 높이: 160px</p>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="width-control-title">
+        <h2 id="width-control-title">너비 실험 조건</h2>
+        <div class="controls">
+          <div class="control">
+            <label for="contentWidthRange">
+              콘텐츠 너비
+              <output id="contentWidthOutput" for="contentWidthRange">
+                160px
+              </output>
+            </label>
+            <input
+              id="contentWidthRange"
+              type="range"
+              min="60"
+              max="260"
+              value="160"
+            />
+          </div>
+          <div class="control">
+            <label for="limitWidthRange">
+              기준 너비
+              <output id="limitWidthOutput" for="limitWidthRange">180px</output>
+            </label>
+            <input
+              id="limitWidthRange"
+              type="range"
+              min="120"
+              max="240"
+              value="180"
+            />
+          </div>
+        </div>
+        <p class="note">
+          콘텐츠 너비가 기준 너비보다 작을 때와 클 때를 비교해 보세요.
+          <code>width</code>를 고정하거나 제한해도 스크롤이 자동으로 생기지는
+          않습니다. 이 교안의 <code>#fixedWidthBox</code>와
+          <code>#maxWidthBox</code>에 지정한 <code>overflow: auto</code> 때문에
+          콘텐츠가 넘칠 때 가로 스크롤이 생깁니다.
+        </p>
+      </section>
+
+      <div class="demo-grid">
+        <section class="demo-card">
+          <h2><code>width</code>: 너비를 고정</h2>
+          <p class="rule">콘텐츠 크기와 관계없이 기준 너비로 유지</p>
+          <div class="box width-box" id="fixedWidthBox">
+            <div class="width-content">콘텐츠 영역</div>
+          </div>
+          <p class="box-height" id="fixedWidth">실제 박스 너비: 180px</p>
+        </section>
+
+        <section class="demo-card">
+          <h2><code>min-width</code>: 최소 너비 보장</h2>
+          <p class="rule">기준 너비보다 좁아지지 않고, 넓은 콘텐츠에 맞춰 확장</p>
+          <div class="box width-box" id="minWidthBox">
+            <div class="width-content">콘텐츠 영역</div>
+          </div>
+          <p class="box-height" id="minWidth">실제 박스 너비: 180px</p>
+        </section>
+
+        <section class="demo-card">
+          <h2><code>max-width</code>: 최대 너비 제한</h2>
+          <p class="rule">내용이 기준 너비보다 좁으면 콘텐츠에 맞고, 넓으면 기준 너비</p>
+          <div class="box width-box" id="maxWidthBox">
+            <div class="width-content">콘텐츠 영역</div>
+          </div>
+          <p class="box-height" id="maxWidth">실제 박스 너비: 166px</p>
+        </section>
+      </div>
+    </main>
+
+    <section class="panel">
+      <h2>언제 사용하면 좋을까요?</h2>
+      <ul class="takeaways">
+        <li>
+          <code>width</code> / <code>height</code>: 크기가 항상 일정해야 하는
+          버튼, 배너, 썸네일처럼 고정 크기가 필요할 때
+        </li>
+        <li>
+          <code>min-width</code> / <code>min-height</code>: 내용이 적어도
+          최소 크기를 유지하면서, 내용이 늘면 박스도 자연스럽게 커져야 할 때
+        </li>
+        <li>
+          <code>max-width</code> / <code>max-height</code>: 박스가 지나치게
+          커지지 않도록 제한할 때. 내용이 넘치면 <code>overflow: auto</code> 등을
+          함께 고려합니다.
+        </li>
+      </ul>
+      <p class="note">
+        반응형 화면에서는 너비를 무조건 고정하기보다 <code>max-width: 100%</code>로
+        부모 영역에 맞추거나, 필요한 최소 크기를 <code>min-width</code>로
+        설정하는 방식도 자주 사용합니다.
+      </p>
+    </section>
+
+    <script>
+      const contentRange = document.querySelector("#contentRange");
+      const limitRange = document.querySelector("#limitRange");
+      const contentWidthRange = document.querySelector("#contentWidthRange");
+      const limitWidthRange = document.querySelector("#limitWidthRange");
+      const contentOutput = document.querySelector("#contentOutput");
+      const limitOutput = document.querySelector("#limitOutput");
+      const contentWidthOutput = document.querySelector("#contentWidthOutput");
+      const limitWidthOutput = document.querySelector("#limitWidthOutput");
+      const heightBoxes = [
+        ["fixedBox", "fixedHeight"],
+        ["minBox", "minHeight"],
+        ["maxBox", "maxHeight"],
+      ];
+      const widthBoxes = [
+        ["fixedWidthBox", "fixedWidth"],
+        ["minWidthBox", "minWidth"],
+        ["maxWidthBox", "maxWidth"],
+      ];
+
+      function updateDemo() {
+        const contentHeight = Number(contentRange.value);
+        const limitHeight = Number(limitRange.value);
+        const contentWidth = Number(contentWidthRange.value);
+        const limitWidth = Number(limitWidthRange.value);
+
+        document.documentElement.style.setProperty(
+          "--content-height",
+          `${contentHeight}px`,
+        );
+        document.documentElement.style.setProperty(
+          "--limit-height",
+          `${limitHeight}px`,
+        );
+        document.documentElement.style.setProperty(
+          "--content-width",
+          `${contentWidth}px`,
+        );
+        document.documentElement.style.setProperty(
+          "--limit-width",
+          `${limitWidth}px`,
+        );
+        contentOutput.value = `${contentHeight}px`;
+        limitOutput.value = `${limitHeight}px`;
+        contentWidthOutput.value = `${contentWidth}px`;
+        limitWidthOutput.value = `${limitWidth}px`;
+
+        for (const [boxId, heightId] of heightBoxes) {
+          const box = document.getElementById(boxId);
+          const heightLabel = document.getElementById(heightId);
+          const height = Math.round(box.getBoundingClientRect().height);
+          heightLabel.textContent = `실제 박스 높이: ${height}px`;
+        }
+
+        for (const [boxId, widthId] of widthBoxes) {
+          const box = document.getElementById(boxId);
+          const widthLabel = document.getElementById(widthId);
+          const width = Math.round(box.getBoundingClientRect().width);
+          widthLabel.textContent = `실제 박스 너비: ${width}px`;
+        }
+      }
+
+      contentRange.addEventListener("input", updateDemo);
+      limitRange.addEventListener("input", updateDemo);
+      contentWidthRange.addEventListener("input", updateDemo);
+      limitWidthRange.addEventListener("input", updateDemo);
+      updateDemo();
+    </script>
+  </body>
+</html>

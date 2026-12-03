@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <!-- 위치에 따라 요소가 선택되지 않을수 있어 위치가 중요함!!!!-->
+  <script>
+    // 사용자가 확인 버튼을 클릭할때까지 대기
+    //alert("메세지 출력창!");
+    // alert창의 확인 버튼을 누르면 실행됨
+
+    // 자바스크립트 한줄 주석
+    /*
+    자바스크립트 주석
+    여러줄 주석
+    */
+    console.log("메세지 출력");
+
+    // 선택자를 이용해서 화면의 요소를 선택
+    // 화면에 있는 요소가 모두 로딩된 이후에 스크립트를 실행 하도록 설정
+    document.querySelector("body");
+    console.log(document.querySelector("body"));
+  </script>
+  <body></body>
+  <script>
+    console.log("body태그 이후에 작성", document.querySelector("body"));
+  </script>
+
+  <!-- 외부 스크립트파일 연결하기 -->
+  <script src="01.js"></script>
+</html>
