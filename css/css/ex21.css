@@ -1,0 +1,102 @@
+/* 기본스타일제거 */
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+/* 컨테이너 박스의 크기 320px*/
+body {
+  background-color: rgb(53, 99, 250);
+}
+
+#container {
+  width: 320px;
+  /*border: 1px solid;*/
+  margin: 50px auto;
+}
+
+.card {
+  width: 300px;
+  height: 500px;
+  margin: 20px 10px;
+  /* border: 1px solid; */
+  background-color: #fff;
+
+  position: relative;
+}
+.words {
+  padding: 10px;
+  position: absolute;
+  top: 300px;
+  left: 0px;
+  text-align: center;
+
+  /* border: 1px solid red; */
+  width: 100%;
+}
+.words h2 {
+  font-size: 1.3rem;
+  /* border: 1px solid; */
+  width: 100%;
+  margin-bottom: 20px;
+}
+.word h3 {
+  font-size: 1.1rem;
+}
+
+/* 박스에 컨텐츠가 없으면 아무것도 안나옴*/
+#box1 {
+  /* border: 2px solid; */
+}
+/* 768 ~ 1499*/
+@media screen and (min-width: 768px) and (max-width: 1499px) {
+  /*body {
+    background-color: yellow;
+  }*/
+  /* 컨테이너 박스의 크기 1140px*/
+
+  #container {
+    width: 570px;
+  }
+  .card {
+    width: 550px;
+    height: 250px;
+  }
+
+  .words {
+    left: 310px;
+    top: 50px;
+    width: 230px;
+  }
+  img {
+    width: 300px;
+  }
+}
+
+/* 1500 ~ */
+@media screen and (min-width: 1500px) and (max-width: 1600px) {
+  /* 컨테이너 박스의 크기 1140px
+  550+20 = 570 * 2 = 1140
+  */
+  #container {
+    width: 1200px;
+  }
+  .card {
+    /* 요소를 가로로 배치하는 방법 */
+    /* 요소를 띄워서 가로로 배치하는 방법 - 고전적으로 많이 사용하던 방법 */
+    /* display: inline-block; */
+    float: left;
+    width: 550px;
+    height: 250px;
+  }
+
+  .words {
+    left: 310px;
+    top: 50px;
+    width: 230px;
+  }
+  img {
+    width: 300px;
+  }
+}
