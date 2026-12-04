@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input
+      type="text"
+      name="price"
+      id="가격"
+      placeholder="가격"
+      value="1,000,000"
+    />
+    <input
+      type="text"
+      name="amount"
+      id="amount"
+      placeholder="수량"
+      value="23"
+    />
+    <input type="text" name="total" id="total" placeholder="총금액" />
+
+    <script>
+      // 1. price 필드의 값을 price 변수에 저장
+      let price = document.querySelector("#price").value;
+      // 2. price 변수값을 숫자로 형변환 하여 price_num 변수에 저장
+      let price_num = Number(price.replaceAll(",", ""));
+      // 3. amount 필드의 값을 amount 변수에 저장
+      let amount = document.querySelector("[name=amount]").value;
+      // 4. total 필드에 price_num * amount 의 값을 출력하기(value속성에 값을 대입)
+      document.querySelector("[name=total]").value = price_num * amount;
+
+      // 세자리 콤마 price_num.toLocaleString()
+    </script>
+  </body>
+</html>
