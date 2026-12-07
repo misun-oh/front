@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" id="kor" placeholder="국어점수" value="80" />
+    <input type="text" name="" id="math" placeholder="수학점수" value="40" />
+    <div id="box"></div>
+    <script>
+      //.value는 무조건 문자열을 반환 한다
+      let kor = Number(document.querySelector("#kor").value); //80;
+      let math = Number(document.querySelector("#math").value); //40;
+
+      let avg = (kor + math) / 2;
+      let avg_str;
+
+      // if문을 활용한 제어문
+      if (avg >= 90) {
+        avg_str = "수";
+      } else if (avg >= 80) {
+        avg_str = "우";
+      } else if (avg >= 70) {
+        avg_str = "미";
+      } else if (avg >= 60) {
+        avg_str = "양";
+      } else {
+        avg_str = "가";
+      }
+
+      // 삼항연산자 조건?참일때:거짓일때
+      let avg_str1 =
+        avg >= 90
+          ? "수"
+          : avg >= 80
+            ? "우"
+            : avg >= 70
+              ? "미"
+              : avg >= 60
+                ? "양"
+                : "가";
+
+      let box = document.querySelector("#box");
+      box.innerHTML = `평균점수는 ${avg.toFixed(1)}점 이고 ${avg_str}|${avg_str1}입니다.`;
+
+      // 두 과목의 평균을 구하고
+      // 수(>=90), 우(>=80), 미(>=70), 양, 가로 성적을 출력하세요
+      // 평균점수는 소수점 한자리까지 출력합니다.
+      // 평균점수는 30점 이고 가입니다.
+      //avg_str = avg >= 90 ? "수" : avg >= 80 ? "우" : avg >= 70 ? "미" : avg >= 60 ? "양" : "가";
+    </script>
+  </body>
+</html>

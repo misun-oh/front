@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>기본문법 실습 답안</title>
+  </head>
+  <body>
+    <label>가격
+      <input type="text" id="가격" name="price" value="1,000,000" />
+    </label>
+    <label>수량
+      <input type="text" id="amount" name="amount" value="23" />
+    </label>
+    <label>총금액
+      <input type="text" id="total" name="total" />
+    </label>
+
+    <script>
+      const price = document.querySelector("#가격").value;
+      const priceNum = Number(price.replaceAll(",", ""));
+
+      const amount = document.querySelector("#amount").value;
+      const amountNum = Number(amount);
+
+      const total = priceNum * amountNum;
+      document.querySelector("#total").value =
+        total.toLocaleString("ko-KR");
+
+      console.log("총금액:", total.toLocaleString("ko-KR"));
+    </script>
+  </body>
+</html>

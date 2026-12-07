@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>자바스크립트 기본문법 테스트 - 답안 및 해설</title>
+  <style>
+    @page { size: A4; margin: 14mm 15mm 14mm; }
+    :root { --ink:#172033; --muted:#5d6678; --line:#d9dde7; --accent:#4f46e5; --soft:#eef0ff; --good:#166534; --goodsoft:#ecfdf3; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif; font-size:12.5px; line-height:1.48; }
+    .hero { border-bottom:3px solid var(--accent); padding:8mm 0 5mm; margin-bottom:5mm; }
+    h1 { margin:0 0 2mm; font-size:24px; }
+    .meta { color:var(--muted); }
+    h2 { font-size:17px; margin:6mm 0 3mm; color:var(--accent); page-break-after:avoid; }
+    .notice { background:var(--goodsoft); border:1px solid #b7dfc4; border-radius:8px; padding:3mm 4mm; margin:3mm 0 5mm; }
+    .q { border:1px solid var(--line); border-radius:8px; padding:3mm 4mm; margin:0 0 2.5mm; page-break-inside:avoid; }
+    .q-head { display:flex; gap:2mm; }
+    .num { width:7mm; height:7mm; flex:0 0 7mm; border-radius:50%; background:var(--accent); color:white; text-align:center; line-height:7mm; font-weight:bold; }
+    .q-title { flex:1; font-weight:bold; }
+    .answer { margin:2mm 0 0 9mm; }
+    .answer b { color:var(--good); }
+    pre { margin:2mm 0 0 9mm; background:#111827; color:#eef2ff; border-radius:7px; padding:2.5mm 3mm; font-family:"D2Coding","Consolas","맑은 고딕",monospace; font-size:11.5px; white-space:pre-wrap; }
+    .practice { border:2px solid var(--accent); border-radius:10px; padding:4mm; page-break-before:always; }
+    .footer { margin-top:5mm; text-align:right; color:var(--muted); font-size:10.5px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>자바스크립트 기본문법 테스트</h1>
+    <p class="meta">답안 및 해설 · 범위: 개요 · 기본문법</p>
+  </div>
+  <div class="notice"><b>채점 기준 안내</b> — 1~20번 배점 합계는 80점이며 실습은 20점입니다. 각 해설의 핵심과 다르면 채점자가 문맥상 허용할 수 있습니다.</div>
+
+  <h2>Ⅰ. 정답 및 해설</h2>
+
+  <div class="q"><div class="q-head"><div class="num">1</div><div class="q-title">웹 통신 기본 규약</div></div><div class="answer"><b>정답: ② HTTP</b> — 클라이언트와 서버가 하이퍼텍스트를 주고받는 기본 통신 규약입니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">2</div><div class="q-title">외부 자바스크립트 위치</div></div><div class="answer"><b>정답: ② &lt;body&gt; 닫기 직전</b> — HTML 요소가 먼저 만들어진 뒤 스크립트가 실행됩니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">3</div><div class="q-title">재할당 가능한 선언 키워드</div></div><div class="answer"><b>정답: ③ let과 var</b> — const는 재할당할 수 없고 let은 재할당할 수 있습니다. var도 재할당할 수 있습니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">4</div><div class="q-title">변수 관련 ○/×</div></div><div class="answer"><b>정답: 가 ○, 나 ×, 다 ○, 라 ○</b> — let은 재선언할 수 없습니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">5</div><div class="q-title"><code>typeof null</code></div></div><div class="answer"><b>정답: ③ "object"</b> — 자바스크립트 초기 설계 때문에 null의 typeof 결과가 object로 남아 있습니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">6</div><div class="q-title">템플릿 리터럴 기호</div></div><div class="answer"><b>정답: 백틱(` `)</b> — 삽입식은 <code>${변수}</code> 또는 <code>${계산식}</code> 형태입니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">7</div><div class="q-title">문자열과 숫자 변환</div></div>
+<pre>120
+9.2
+NaN</pre><div class="answer"><b>해설:</b> parseInt는 앞에서 읽을 수 있는 정수를, parseFloat는 앞의 실수를 변환합니다. Number는 전체 문자열이 숫자여야 합니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">8</div><div class="q-title">암묵적 형변환</div></div>
+<pre>"105"
+5</pre><div class="answer"><b>해설:</b> +는 문자열 연결을 우선하고, -는 피연산자를 숫자로 변환합니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">9</div><div class="q-title">엄격한 비교</div></div><div class="answer"><b>정답: ② "5" === 5</b> — 값은 같아도 문자열과 숫자는 자료형이 다르므로 false입니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">10</div><div class="q-title">복합 대입 연산</div></div><div class="answer"><b>정답: ② 58</b> — 30 - 1 = 29이고, 29 × 2 = 58입니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">11</div><div class="q-title">Falsy 값</div></div><div class="answer"><b>정답:</b> <code>false</code>, <code>0</code>, <code>""</code>(빈 문자열), <code>null</code>, <code>undefined</code>, <code>NaN</code></div></div>
+  <div class="q"><div class="q-head"><div class="num">12</div><div class="q-title">Truthy 값</div></div><div class="answer"><b>정답: ② "0", ③ [], ⑤ {}</b> — 문자열 "0", 빈 배열, 빈 객체는 모두 truthy입니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">13</div><div class="q-title">if ~ else if ~ else</div></div><div class="answer"><b>정답:</b> 볼만함<br><b>해설:</b> rating은 9 이상이 아니지만 7 이상이므로 두 번째 조건이 실행됩니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">14</div><div class="q-title">switch 탈출 키워드</div></div><div class="answer"><b>정답:</b> <code>break</code></div></div>
+  <div class="q"><div class="q-head"><div class="num">15</div><div class="q-title">for문 반복 횟수</div></div><div class="answer"><b>정답:</b> 3회, 출력값 1, 2, 3</div></div>
+  <div class="q"><div class="q-head"><div class="num">16</div><div class="q-title">배열 순회 조건</div></div><div class="answer"><b>정답: ② i &lt; titles.length</b> — 배열 인덱스는 0부터 length - 1까지입니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">17</div><div class="q-title">input의 value 자료형</div></div><div class="answer"><b>정답: ② string</b> — 숫자 계산 전에는 반드시 Number 또는 parse 계열로 변환해야 합니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">18</div><div class="q-title">while 무한 루프 방지</div></div><div class="answer"><b>정답:</b> 조건을 false로 만들도록 반복문 안에서 <code>count--</code> 또는 <code>count = count - 1</code>을 실행합니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">19</div><div class="q-title">do...while 실행 횟수</div></div><div class="answer"><b>정답: ② 1번</b> — 본문을 먼저 실행한 다음 조건을 검사합니다.</div></div>
+  <div class="q"><div class="q-head"><div class="num">20</div><div class="q-title">논리 연산자와 단락 평가</div></div>
+<pre>false
+true</pre><div class="answer"><b>해설:</b> <code>false && ...</code>는 오른쪽을 평가하지 않고 false를 반환합니다. <code>true || ...</code>도 오른쪽을 평가하지 않고 true를 반환합니다.</div></div>
+
+  <section class="practice">
+    <h2 style="margin-top:0;">Ⅱ. 실습 1문제 - 모범 답안 및 채점 기준</h2>
+    <p><b>배점: 20점</b> — 선택자 정확 4점, 가격 변환 5점, 수량 변환 3점, 계산 4점, 세 자리 콤마 출력 4점</p>
+    <pre>&lt;input type="text" id="가격" value="1,000,000"&gt;
+&lt;input type="text" id="amount" value="23"&gt;
+&lt;input type="text" id="total"&gt;
+
+&lt;script&gt;
+  const price = document.querySelector("#가격").value;
+  const priceNum = Number(price.replaceAll(",", ""));
+
+  const amount = document.querySelector("#amount").value;
+  const amountNum = Number(amount);
+
+  const total = priceNum * amountNum;
+  document.querySelector("#total").value =
+    total.toLocaleString("ko-KR");
+&lt;/script&gt;</pre>
+    <div class="notice"><b>실행 결과:</b> 총금액 입력값에 <code>23,000,000</code>이 표시됩니다. 이름이 다른 선택자나 콤마 제거 누락은 채점 기준에 따라 감점합니다.</div>
+  </section>
+  <div class="footer">자바스크립트 기본문법 테스트 · 답안 및 해설</div>
+</body>
+</html>
