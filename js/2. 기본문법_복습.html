@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <input type="text" name="" id="" />
+    <input type="text" name="" id="" />
+    <input type="text" name="" id="" />
+
+    <input type="file" name="" id="" />
+    <div id="box">innerHTML속성에 값을 대입하면 이부분이 덮어쓰기 됩니다요</div>
+    <script>
+      // let키워드를 이용해서 변수를 선언한경우
+      // 재선언이 불가능 하다
+      // 같은 이름으로 중복해서 변수를 선언할 수 없다
+
+      // var는 재선언, 재할당이 가능하다
+      // let 재선언 불가능, 재할당 가능
+      // const는 재선언, 재할당 불가능
+      //let a=1; let a=2; // 같은이름으로 중복선언 금지
+      let a = 1; // 변수 선언및 초기화(값을 할당)
+      a = 2; // 재할당
+
+      /*-----------------------------------------------
+      조건식
+      괄호안의 조건식이 참이면 코드블럭({})을 실행 합니다.
+      if(조건식|boolean값|값(falsy한값을 판단)) {
+        // 참일때 실행한 코드블럭
+      } else {
+        // 거짓일때 실행할 코드블럭
+      }
+      -----------------------------------------------*/
+      let id = "admin";
+      // id값이 admin이면 관리자님 환영합니다.
+      // 아니면 사용자님 어서오세요.
+      // if 문장 으로 만들어 보기
+      //let box = document.querySelector("div");
+      let box = document.querySelector("#box");
+      if (id == "admin") {
+        console.log("관리자님 환영합니다.");
+        // innerHTML : 시작태그와 끝태그 사이에 컨텐츠를 작성
+        box.innerHTML = "관리자님 환영합니다.";
+      } else {
+        console.log("사용자님 어서오세요.");
+      }
+
+      // 삼항연산자 = if문의 축약
+      console.log(id == "admin" ? "참일때 반환" : "거짓일때 반환");
+      let res = true ? "참일때 반환" : "거짓일때 반환";
+      "" ? "참일때 반환" : "거짓일때 반환";
+
+      // bmi 구하기
+      let height = 1.6; // m단위 키
+      let weight = 48; // kg단위 몸무게
+
+      // Math.floor : 버림
+      // let bmi = Math.floor(weight / (height * height));
+
+      // 해당위치까지 반올림해서 보여줌
+      let bmi = (weight / (height * height)).toFixed(2);
+
+      // 당신의 BMI는 1.1이고 정상입니다.
+      // 스코프 : 유효범위
+      // let / const 블럭단위의 스코프
+      // 블럭안에서 선언된 변수는 블럭 안에서만 사용가능!
+      // 코드블럭 밖에서 사용할경우 코드블럭 박에서 선언해야 한다!!!!
+      let bmi_str;
+      if (bmi < 185.5) {
+        bmi_str = "저체중"; // 변수의 값 재할당
+      } else if (bmi < 22.9) {
+        bmi_str = "정상";
+      } else if (bmi < 24.9) {
+        bmi_str = "비만 전단계";
+      } else {
+        bmi_str = "비만";
+      }
+
+      box.innerHTML = "당신의 BMI는 " + bmi + "이고 " + bmi_str + "입니다.";
+      // = 컨텐츠 부분을 덮어씀
+      // += 이어쓰기
+      box.innerText += ` 
+      <br>당신의 BMI는 ${bmi}이고 ${bmi_str}입니다.`;
+    </script>
+  </body>
+</html>

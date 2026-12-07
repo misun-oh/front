@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      // 반복문
+      // 구구단을 출력
+      // 1부터 9까지 출력
+      // for(초기값;조건식;증감식){ }
+      // 조건식이 참이면 코드블럭을 실행 -> 증감식-> 조건식 반복
+      // 조건이 거짓일때까지 반복적으로 코드 블럭을 실행
+
+      for (let i = 0; i <= 9; i++) {
+        console.log(i);
+      }
+
+      let i = 0;
+      // 조건이 참이면 코드블럭을 실행
+      while (i <= 9) {
+        console.log("while", i);
+        // i를 증가 시키지 않으면 무한반복에 빠져버려요
+        // 웹브라우져의 탭이 계속 실행중으로 표시됩니다!!!!
+        i++;
+      }
+
+      console.log("2단 출력하기 ===============");
+      // 2단 출력하기
+      // const dan = 2; // 단을 저장하기 위해 상수 만들기
+      // for(초기감;조건식;증감식)
+      // 1. 초기값 -> 2. 조건식 -> 3. 코드블럭 실행 -> 4. 증감식 -> 조건식 반복
+      for (let dan = 2; dan <= 9; dan++) {
+        console.log("dan", dan);
+        for (i = 1; i < 10; i++) {
+          //console.log(dan + " * " + i + " = " + dan*i);
+          console.log(`${dan} * ${i} = ${dan * i}`);
+        }
+      }
+
+      // 구구단은 이중포문
+      /*
+        dan=2-9
+        for(){
+          i = 1-9
+          for(){
+
+          }
+        }
+      */
+
+      // 1~45사이의 임의의수 5번 출력하기
+
+      // 반복을 제거하는 로직을 추가하기
+    </script>
+  </head>
+  <body></body>
+</html>
