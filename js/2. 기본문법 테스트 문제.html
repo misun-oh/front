@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>자바스크립트 기본문법 테스트 - 문제지</title>
+  <style>
+    @page { size: A4; margin: 14mm 15mm 14mm; }
+    :root { --ink:#172033; --muted:#5d6678; --line:#d9dde7; --accent:#4f46e5; --soft:#eef0ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif; font-size:12.5px; line-height:1.48; }
+    .hero { border-bottom:3px solid var(--accent); padding:8mm 0 5mm; margin-bottom:5mm; }
+    h1 { margin:0 0 2mm; font-size:24px; }
+    .meta { color:var(--muted); display:flex; gap:12mm; }
+    h2 { font-size:17px; margin:6mm 0 3mm; color:var(--accent); page-break-after:avoid; }
+    .notice { background:var(--soft); border:1px solid #cfd3ff; border-radius:8px; padding:3mm 4mm; margin:3mm 0 5mm; }
+    .q { border:1px solid var(--line); border-radius:8px; padding:3mm 4mm; margin:0 0 3mm; page-break-inside:avoid; }
+    .q-head { display:flex; gap:2mm; align-items:flex-start; }
+    .num { width:7mm; height:7mm; flex:0 0 7mm; border-radius:50%; background:var(--accent); color:white; text-align:center; line-height:7mm; font-weight:bold; }
+    .q-title { flex:1; font-weight:bold; }
+    .opts { margin:2mm 0 0 9mm; padding-left:0; list-style:none; }
+    .opts li { margin:0.5mm 0; }
+    pre { margin:2mm 0 0 9mm; background:#111827; color:#eef2ff; border-radius:7px; padding:2.5mm 3mm; font-family:"D2Coding","Consolas","맑은 고딕",monospace; font-size:11.5px; white-space:pre-wrap; }
+    .answerline { margin:2mm 0 0 9mm; border-bottom:1px solid #8f96a5; min-height:7mm; }
+    .practice { border:2px solid var(--accent); border-radius:10px; padding:4mm; page-break-before:always; }
+    .check { margin:2mm 0 0 9mm; }
+    .check span { display:inline-block; min-width:18mm; margin-right:4mm; }
+    .footer { margin-top:5mm; text-align:right; color:var(--muted); font-size:10.5px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>자바스크립트 기본문법 테스트</h1>
+    <div class="meta"><span>범위: 개요 · 기본문법</span><span>문항: 객관식/단답형 20문항</span><span>실습: 1문항</span></div>
+  </div>
+  <p>이름: ____________________ &nbsp;&nbsp; 날짜: ____________________ &nbsp;&nbsp; 점수: ______ / 100</p>
+  <div class="notice"><b>작성 안내</b> — 객관식은 기호를, 서술형과 실습은 알맞은 내용을 작성하세요. 문제마다 배점을 확인하세요.</div>
+
+  <h2>Ⅰ. 선택형 및 단답형</h2>
+
+  <div class="q"><div class="q-head"><div class="num">1</div><div class="q-title">다음 중 브라우저가 서버에 페이지를 요청하고 응답을 받는 기본 웹 통신 규약은? <b>(3점)</b></div></div>
+    <ul class="opts"><li>① FTP &nbsp;&nbsp; ② HTTP &nbsp;&nbsp; ③ TELNET &nbsp;&nbsp; ④ SSH</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">2</div><div class="q-title">HTML 문서가 위에서 아래로 읽힌다는 점을 고려할 때, 아직 만들어지지 않은 요소를 스크립트에서 잘못 선택하지 않도록 외부 자바스크립트를 두는 기본 위치는? <b>(3점)</b></div></div>
+    <ul class="opts"><li>① &lt;head&gt; 첫 줄 &nbsp;&nbsp; ② &lt;body&gt; 닫기 직전 &nbsp;&nbsp; ③ &lt;html&gt; 바로 앞 &nbsp;&nbsp; ④ &lt;title&gt; 안</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">3</div><div class="q-title">다음 코드에서 재할당이 가능한 선언 키워드를 고르세요. <b>(3점)</b></div></div>
+<pre>const score = 10;
+let count = 1;
+var count2 = 2;</pre>
+    <ul class="opts"><li>① const만 &nbsp;&nbsp; ② let만 &nbsp;&nbsp; ③ let과 var &nbsp;&nbsp; ④ 모두 가능</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">4</div><div class="q-title">다음 설명이 맞으면 ○, 틀리면 ×를 쓰세요. <b>(4점)</b></div></div>
+    <div class="check"><span>가. var는 함수 단위 스코프이다.</span><span>□ ○ &nbsp; □ ×</span></div>
+    <div class="check"><span>나. let은 재선언이 가능하다.</span><span>□ ○ &nbsp; □ ×</span></div>
+    <div class="check"><span>다. const는 선언과 동시에 초기화해야 한다.</span><span>□ ○ &nbsp; □ ×</span></div>
+    <div class="check"><span>라. 키워드 없이 선언한 변수는 전역변수가 된다.</span><span>□ ○ &nbsp; □ ×</span></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">5</div><div class="q-title"><code>typeof null</code>의 결과는 무엇인가? <b>(3점)</b></div></div>
+    <ul class="opts"><li>① "null" &nbsp;&nbsp; ② "undefined" &nbsp;&nbsp; ③ "object" &nbsp;&nbsp; ④ "number"</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">6</div><div class="q-title">변수와 계산식을 문자열 안에 삽입하려면 어떤 기호로 문자열을 감싸야 하는가? <b>(3점)</b></div></div>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">7</div><div class="q-title">다음 코드의 실행 결과를 쓰세요. <b>(5점)</b></div></div>
+<pre>console.log(parseInt("120분"));
+console.log(parseFloat("9.2점"));
+console.log(Number("120분"));</pre>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">8</div><div class="q-title">다음 두 식의 실행 결과를 쓰세요. <b>(5점)</b></div></div>
+<pre>console.log("10" + 5);
+console.log("10" - 5);</pre>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">9</div><div class="q-title">다음 비교식 중 결과가 <code>false</code>인 것은? <b>(3점)</b></div></div>
+    <ul class="opts"><li>① "5" == 5 &nbsp;&nbsp; ② "5" === 5 &nbsp;&nbsp; ③ 9.2 !== 9.2 &nbsp;&nbsp; ④ 5 &gt;= 5</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">10</div><div class="q-title">다음 복합 대입 연산의 최종 값은? <b>(4점)</b></div></div>
+<pre>let seats = 30;
+seats -= 1;
+seats *= 2;
+console.log(seats);</pre>
+    <ul class="opts"><li>① 28 &nbsp;&nbsp; ② 58 &nbsp;&nbsp; ③ 60 &nbsp;&nbsp; ④ 29</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">11</div><div class="q-title">falsy 값 6개를 모두 쓰세요. <b>(6점)</b></div></div>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">12</div><div class="q-title">다음 중 truthy인 값을 모두 고르세요. <b>(4점)</b></div></div>
+    <ul class="opts"><li>① 0 &nbsp;&nbsp; ② "0" &nbsp;&nbsp; ③ [] &nbsp;&nbsp; ④ null &nbsp;&nbsp; ⑤ {}</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">13</div><div class="q-title">다음 코드의 실행 결과를 쓰세요. <b>(5점)</b></div></div>
+<pre>const rating = 8.7;
+if (rating &gt;= 9.0) {
+  console.log("명작");
+} else if (rating &gt;= 7.0) {
+  console.log("볼만함");
+} else {
+  console.log("비추");
+}</pre>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">14</div><div class="q-title">switch문에서 각 case를 빠져나가려면 어떤 키워드를 써야 하는가? <b>(3점)</b></div></div>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">15</div><div class="q-title">다음 for문의 반복 횟수를 쓰고 출력할 i의 값을 모두 쓰세요. <b>(5점)</b></div></div>
+<pre>for (let i = 1; i &lt;= 3; i++) {
+  console.log(i);
+}</pre>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">16</div><div class="q-title">길이가 3인 배열을 모두 순회할 때 올바른 반복문 조건은? <b>(3점)</b></div></div>
+    <ul class="opts"><li>① i &lt;= titles.length &nbsp;&nbsp; ② i &lt; titles.length &nbsp;&nbsp; ③ i &gt; titles.length &nbsp;&nbsp; ④ i &gt;= titles.length</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">17</div><div class="q-title">HTML의 input 요소에서 읽은 <code>value</code>는 기본적으로 어떤 자료형인가? <b>(3점)</b></div></div>
+    <ul class="opts"><li>① number &nbsp;&nbsp; ② string &nbsp;&nbsp; ③ boolean &nbsp;&nbsp; ④ object</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">18</div><div class="q-title">다음 while문에서 무한 루프를 막기 위해 필요한 동작은 무엇인가? <b>(4점)</b></div></div>
+<pre>let count = 5;
+while (count &gt; 0) {
+  console.log(count);
+}</pre>
+    <div class="answerline"></div></div>
+
+  <div class="q"><div class="q-head"><div class="num">19</div><div class="q-title">다음 <code>do...while</code>문은 조건식이 false인데도 몇 번 실행되는가? <b>(3점)</b></div></div>
+<pre>let n = 0;
+do {
+  n++;
+} while (n &lt; 0);</pre>
+    <ul class="opts"><li>① 0번 &nbsp;&nbsp; ② 1번 &nbsp;&nbsp; ③ 무한번 &nbsp;&nbsp; ④ 실행 전 오류</li></ul></div>
+
+  <div class="q"><div class="q-head"><div class="num">20</div><div class="q-title">다음 표현식의 결과와 단락 평가 동작을 쓰세요. <b>(8점)</b></div></div>
+<pre>console.log(false && "실행되지 않음");
+console.log(true || "실행되지 않음");</pre>
+    <div class="answerline"></div></div>
+
+  <section class="practice">
+    <h2 style="margin-top:0;">Ⅱ. 실습 1문제 — 가격과 수량으로 총금액 계산하기</h2>
+    <p><b>배점: 20점</b></p>
+    <p>아래 조건에 맞는 완성 코드를 작성하고 브라우저에서 실행해 다음 결과를 만들어야 합니다.</p>
+    <ol>
+      <li>가격 입력값(<code>id="가격"</code>, 값: <code>1,000,000</code>)을 읽는다.</li>
+      <li>콤마(<code>,</code>)를 제거하고 숫자로 변환한다.</li>
+      <li>수량 입력값(<code>id="amount"</code>, 값: <code>23</code>)을 읽고 숫자로 변환한다.</li>
+      <li>총금액을 계산하여 세 자리 콤마 형식으로 총금액 입력값에 출력한다.</li>
+      <li>요청한 선택자와 ID가 일치하도록 주의한다.</li>
+    </ol>
+    <p><b>목표 출력: <code>23,000,000</code></b></p>
+    <div class="notice">힌트: <code>replaceAll(",", "")</code>, <code>Number()</code>, <code>toLocaleString("ko-KR")</code>, <code>document.querySelector()</code>, <code>.value</code></div>
+    <p><b>코드 작성란</b></p>
+    <pre style="min-height:75mm;color:#172033;background:#fff;border:1px solid #d9dde7;">&lt;script&gt;
+
+
+
+
+
+
+&lt;/script&gt;</pre>
+  </section>
+  <div class="footer">자바스크립트 기본문법 테스트 · 문제지</div>
+</body>
+</html>
