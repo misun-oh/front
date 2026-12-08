@@ -30,12 +30,25 @@
       // const dan = 2; // 단을 저장하기 위해 상수 만들기
       // for(초기감;조건식;증감식)
       // 1. 초기값 -> 2. 조건식 -> 3. 코드블럭 실행 -> 4. 증감식 -> 조건식 반복
+
       for (let dan = 2; dan <= 9; dan++) {
-        console.log("dan", dan);
+        // 홀수단만 출력하기
+        // 짝수단이면 다음 반복문으로 넘어가기
+        // 2로 나눈 나머지가 0이면 짝수단
+        // != 아니면 -> 짝수단 출력
+        if (dan % 2 != 0) {
+          continue;
+        }
+        //console.log("dan", dan);
+        // document.write("<br>");
+        console.log(`${dan}단`); // 콘솔에 로그
+        document.write(dan + "단<br><br>"); // 화면에 출력
         for (i = 1; i < 10; i++) {
           //console.log(dan + " * " + i + " = " + dan*i);
           console.log(`${dan} * ${i} = ${dan * i}`);
+          document.write(`${dan} * ${i} = ${dan * i}<br>`);
         }
+        document.write("<br>");
       }
 
       // 구구단은 이중포문
@@ -50,7 +63,7 @@
       */
 
       // 1~45사이의 임의의수 5번 출력하기
-
+      
       // 반복을 제거하는 로직을 추가하기
     </script>
   </head>

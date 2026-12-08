@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>로또 번호 생성기</h1>
+    <h3>1 2 3 4 5</h3>
+    <script>
+      let h3 = document.querySelector("h3");
+      h3.innerHTML = ""; // 덮어쓰기
+      for (let i = 0; i < 5; i++) {
+        // 임의의 숫자를 추출
+        let num = Math.floor(Math.random() * 45 + 1);
+        h3.innerHTML += `${num} `; // 이어쓰기
+      }
+    </script>
+  </body>
+</html>
