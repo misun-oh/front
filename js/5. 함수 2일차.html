@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      console.log(window.globalVar);
+      // 함수의 호이스팅에 의해 함수블럭은 위로 끌어 올려져
+      // 순서에 상관 없이 사용 할 수 있다
+      let res = add(1, 2);
+      console.log("res", res);
+      // let키워드로 선언한 변수는 선언문이 나오기 전에 사용 할 수 없다
+      // a = 111; <-- 오류가 발생하면 더이상 코드블럭을 실행하지 않는다
+      let a = 123; // 변수 선언과 초기화
+      a = 456; // 값을 할당
+
+      // 변수의 호이스팅
+      // var로 선언한 변수의 경우 선언부를 위로 끌어올려
+      // 선언문이 나오기 전에 사용할 수 있다
+      v = "ccc";
+      var v = "aaa";
+      v = "bbb";
+
+      // 전역변수
+      // 키워드를 붙이지 않고 변수를 선언 하면 어디서나 사용가능한 변수가 됨
+      globalVar = "전역변수";
+      console.log(window.globalVar);
+      function add(num1, num2) {
+        console.log(window.globalVar);
+        return num1 + num2;
+      }
+    </script>
+  </body>
+</html>
