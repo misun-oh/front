@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://kobis.or.kr/kobisopenapi/webservice/rest/movie/searchMovieList.json?key=15c1c6f588a12c15b739ada7faa10ce9&directorNm=봉준호
+method: GET
+queryParams:
+  - key: key
+    value: 15c1c6f588a12c15b739ada7faa10ce9
+    disabled: false
+    description: ""
+  - key: directorNm
+    value: 봉준호
+    disabled: false
+    description: ""
+order: 1000

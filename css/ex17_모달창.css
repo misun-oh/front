@@ -2,9 +2,10 @@
   margin: 0px;
   box-sizing: border-box;
 }
+
 .modal-backdrop {
   background-color: #3333337c;
-  display: none;
+  display: none; /* 화면에서 안보임 */
   justify-content: center;
   align-items: center;
   /* 모든 방향의 위치를 0으로 만듬 - 화면을 가득 채움 
@@ -58,6 +59,11 @@
 }
 
 .show {
+  /*  
+      블럭요소/인라인요소
+      flex
+      화면에서 숨김 - none
+  */
   display: flex;
 }
 
