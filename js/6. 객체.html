@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="/css/css/basic.css" />
   </head>
   <body>
     <script>
@@ -12,9 +13,51 @@
       // 객체 정의 {}안에 속성과 함수를 정의
       let lotto = []; /* 배열 - 인덱스 */
       /* 객체 - 객체명.속성명*/
-      let movie = { title: "이클립스",
-        "장 르" : "SF"
-       };
+      let movie = { title: "이클립스", "장 르": "SF" };
+
+      /* 문자열 - 봉준호감독 영화 목록*/
+      let str =
+        '[{"movieCd":"20267901","movieNm":"앨리","movieNmEn":"ALLY","prdtYear":"2027","openDt":"","typeNm":"장편","prdtStatNm":"개봉준비","nationAlt":"한국","genreAlt":"애니메이션","repNationNm":"한국","repGenreNm":"애니메이션","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20205441","companyNm":"(주)바른손씨앤씨"}]},{"movieCd":"20158485","movieNm":"옥자","movieNmEn":"Okja","prdtYear":"2017","openDt":"20170629","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"미국","genreAlt":"어드벤처,액션,드라마","repNationNm":"미국","repGenreNm":"어드벤처","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20104492","companyNm":"플랜 비 엔터테인먼트"},{"companyCd":"20156868","companyNm":"(주)루이스 픽쳐스"}]},{"movieCd":"20090248","movieNm":"마더","movieNmEn":"Mother","prdtYear":"2009","openDt":"20090528","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100558","companyNm":"(주)바른손이앤에이"}]},{"movieCd":"20100457","movieNm":"지리멸렬","movieNmEn":"Incoherence","prdtYear":"1994","openDt":"","typeNm":"단편","prdtStatNm":"기타","nationAlt":"한국","genreAlt":"코미디","repNationNm":"한국","repGenreNm":"코미디","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100572","companyNm":"한국영화아카데미"}]},{"movieCd":"20244821","movieNm":"미키 17","movieNmEn":"Mickey 17","prdtYear":"2025","openDt":"20250228","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"미국","genreAlt":"어드벤처,SF,드라마,코미디","repNationNm":"미국","repGenreNm":"어드벤처","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20104492","companyNm":"플랜 비 엔터테인먼트"},{"companyCd":"20156869","companyNm":"(주)오프스크린"}]},{"movieCd":"20183782","movieNm":"기생충","movieNmEn":"PARASITE","prdtYear":"2019","openDt":"20190530","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100558","companyNm":"(주)바른손이앤에이"}]},{"movieCd":"20060151","movieNm":"괴물","movieNmEn":"The Host","prdtYear":"2006","openDt":"20060727","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"SF,가족,드라마","repNationNm":"한국","repGenreNm":"SF","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100202","companyNm":"영화사청어람(주)"}]},{"movieCd":"20038957","movieNm":"싱크 & 라이즈","movieNmEn":"Sink & Rise","prdtYear":"2003","openDt":"","typeNm":"단편","prdtStatNm":"기타","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[]},{"movieCd":"20126732","movieNm":"프레임 속의 기억들","movieNmEn":"The Memories In My frame","prdtYear":"1994","openDt":"","typeNm":"단편","prdtStatNm":"기타","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100572","companyNm":"한국영화아카데미"}]},{"movieCd":"20030046","movieNm":"살인의 추억","movieNmEn":"Memories of Murder","prdtYear":"2003","openDt":"20030425","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"스릴러","repNationNm":"한국","repGenreNm":"스릴러","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100123","companyNm":"(주)싸이더스"}]}]';
+      // 문자열을 JS Object로 변환
+      let obj = JSON.parse(str);
+      console.log("영화목록", obj);
+
+      // for문 영화 제목만 화면에 출력!
+      for (let i = 0; i < obj.length; i++) {
+        console.log(obj[i].movieNm);
+      }
+
+      // forEach 콜백함수 - 화면에 영화 제목을 출력
+      // 콜백함수의 첫번째 인자는 요소가, 두번째 인자는 인덱스(방번호)가 전달 된다
+      obj.forEach(function (item, index) {
+        document.querySelector("body").innerHTML += item.movieNm + "<br>";
+      });
+
+      // 화면에 요소가 모두 준비되면 실행
+      window.addEventListener("load", function () {
+        // 테이블 요소 선택
+        let table = document.querySelector("table");
+        console.log("table", table); // 테이블이 선택 되었는지 확인
+
+        // 영화 제목을 테이블에 출력
+        obj.forEach(function (item, index) {
+          //item.movicNm
+          let row = `
+          <tr>
+            <td class="text-center">${item.movieNm}</td>
+            <td class="text-center">${item.prdtYear}</td>
+          </tr>
+          `;
+          table.innerHTML += row;
+        });
+      });
     </script>
+    영화목록
+    <table>
+      <tr>
+        <th>영화제목</th>
+        <th>개봉년도</th>
+      </tr>
+    </table>
   </body>
 </html>
