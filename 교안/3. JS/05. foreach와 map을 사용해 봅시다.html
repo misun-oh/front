@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      자바스크립트 입문 교안: 영화 JSON 데이터를 HTML 테이블(&lt;tr&gt;)로 한
+      번에 출력하기
+    </title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --primary-light: #eff6ff;
+        --secondary: #0f172a;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --bg-page: #f8fafc;
+        --bg-card: #ffffff;
+        --code-bg: #1e293b;
+        --code-text: #f8fafc;
+        --warn-bg: #fffbeb;
+        --warn-border: #f59e0b;
+        --warn-text: #92400e;
+        --success-bg: #ecfdf5;
+        --success-border: #10b981;
+        --success-text: #065f46;
+        --info-bg: #f0f9ff;
+        --info-border: #0284c7;
+        --info-text: #075985;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕",
+          "Apple SD Gothic Neo", sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        line-height: 1.7;
+        padding: 32px 16px;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      header.doc-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+        color: #ffffff;
+        padding: 36px 40px;
+        border-radius: 14px;
+        margin-bottom: 28px;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+      }
+
+      header.doc-header .badge {
+        display: inline-block;
+        background-color: rgba(255, 255, 255, 0.22);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+      }
+
+      header.doc-header h1 {
+        font-size: 1.85rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        line-height: 1.35;
+      }
+
+      header.doc-header p {
+        font-size: 1.02rem;
+        color: #dbeafe;
+      }
+
+      section.card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px 32px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        color: var(--secondary);
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--primary-light);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      h2 .step-num {
+        background-color: var(--primary);
+        color: #ffffff;
+        font-size: 0.85rem;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        color: var(--secondary);
+        margin: 22px 0 10px;
+      }
+
+      p {
+        margin-bottom: 12px;
+      }
+
+      ul,
+      ol {
+        margin: 10px 0 16px 24px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      code.inline {
+        background-color: #f1f5f9;
+        color: #be123c;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: Consolas, Monaco, "Courier New", monospace;
+        font-size: 0.9em;
+      }
+
+      pre {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 18px 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: Consolas, Monaco, "Courier New", monospace;
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin: 14px 0;
+      }
+
+      .comment {
+        color: #94a3b8;
+      }
+      .keyword {
+        color: #93c5fd;
+        font-weight: bold;
+      }
+      .string {
+        color: #86efac;
+      }
+      .func {
+        color: #fde047;
+      }
+
+      .callout {
+        padding: 16px 20px;
+        border-radius: 8px;
+        margin: 16px 0;
+        border-left: 4px solid;
+        font-size: 0.95rem;
+      }
+
+      .callout.warn {
+        background-color: var(--warn-bg);
+        border-color: var(--warn-border);
+        color: var(--warn-text);
+      }
+
+      .callout.tip {
+        background-color: var(--success-bg);
+        border-color: var(--success-border);
+        color: var(--success-text);
+      }
+
+      .callout.info {
+        background-color: var(--info-bg);
+        border-color: var(--info-border);
+        color: var(--info-text);
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin: 16px 0;
+      }
+
+      @media (max-width: 768px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .method-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px;
+        background-color: #fcfcfd;
+      }
+
+      .method-box h4 {
+        font-size: 1.02rem;
+        margin-bottom: 8px;
+        color: var(--primary-dark);
+      }
+
+      table.compare-table,
+      table.demo-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.92rem;
+      }
+
+      table.compare-table th,
+      table.compare-table td,
+      table.demo-table th,
+      table.demo-table td {
+        border: 1px solid var(--border);
+        padding: 11px 14px;
+        text-align: left;
+      }
+
+      table.compare-table th,
+      table.demo-table th {
+        background-color: #f1f5f9;
+        color: var(--secondary);
+        font-weight: 700;
+      }
+
+      table.demo-table tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+
+      table.demo-table tr:hover {
+        background-color: var(--primary-light);
+      }
+
+      .demo-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+        align-items: center;
+      }
+
+      button.btn {
+        background-color: var(--primary);
+        color: #ffffff;
+        border: none;
+        padding: 9px 16px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s;
+      }
+
+      button.btn:hover {
+        background-color: var(--primary-dark);
+      }
+
+      button.btn.outline {
+        background-color: #ffffff;
+        color: var(--text-main);
+        border: 1px solid #cbd5e1;
+      }
+
+      button.btn.outline:hover {
+        background-color: #f1f5f9;
+      }
+
+      .badge-status {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .status-open {
+        background-color: #dcfce7;
+        color: #166534;
+      }
+      .status-prep {
+        background-color: #dbeafe;
+        color: #1e40af;
+      }
+      .status-etc {
+        background-color: #f1f5f9;
+        color: #475569;
+      }
+
+      .log-box {
+        background-color: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        color: #334155;
+        margin-bottom: 12px;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-top: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="doc-header">
+        <div class="badge">JAVASCRIPT 입문자 실전 교안</div>
+        <h1>영화 API 데이터를 HTML 테이블(&lt;tr&gt;)로 한 번에 출력하기</h1>
+        <p>
+          문자열 데이터를 객체 배열로 바꾸고,
+          <code
+            style="
+              background: rgba(255, 255, 255, 0.2);
+              padding: 2px 6px;
+              border-radius: 4px;
+            "
+            >forEach()</code
+          >와
+          <code
+            style="
+              background: rgba(255, 255, 255, 0.2);
+              padding: 2px 6px;
+              border-radius: 4px;
+            "
+            >map()</code
+          >을 이용해 화면에 표를 그리는 기초부터 실전까지
+        </p>
+      </header>
+
+      <!-- 학습 목표 -->
+      <section class="card">
+        <h2><span class="step-num">학습 목표</span> 오늘 배울 핵심 흐름</h2>
+        <p>
+          웹 개발을 하다 보면 서버에서 받은
+          <strong>긴 글자(JSON 문자열)</strong>를 화면의
+          <strong>표(&lt;table&gt;)</strong>로 예쁘게 보여줘야 할 때가 많습니다.
+          이 과정은 딱 3단계로 이루어집니다.
+        </p>
+        <ol>
+          <li>
+            <strong
+              >데이터 변환 (<code class="inline">JSON.parse</code>):</strong
+            >
+            단순 글자(<code class="inline">String</code>)를 자바스크립트가 다룰
+            수 있는 객체 배열(<code class="inline">Array</code>)로 바꿉니다.
+          </li>
+          <li>
+            <strong
+              >HTML 조립 (<code class="inline">forEach</code> 또는
+              <code class="inline">map</code>):</strong
+            >
+            배열에서 영화 정보를 하나씩 꺼내
+            <code class="inline"
+              >&lt;tr&gt;&lt;td&gt;...&lt;/td&gt;&lt;/tr&gt;</code
+            >
+            모양의 문자열로 만듭니다.
+          </li>
+          <li>
+            <strong
+              >화면에 넣기 (<code class="inline">tbody.innerHTML</code
+              >):</strong
+            >
+            완성된 HTML 문자열을 테이블의
+            <code class="inline">&lt;tbody&gt;</code> 안에 한 번에 넣습니다.
+          </li>
+        </ol>
+      </section>
+
+      <!-- STEP 1 -->
+      <section class="card">
+        <h2>
+          <span class="step-num">STEP 1</span> 테이블에 &lt;tr&gt;을 넣을 때 꼭
+          지켜야 할 규칙
+        </h2>
+        <p>
+          HTML에서 표를 만들 때는 제목 영역인
+          <code class="inline">&lt;thead&gt;</code>와 데이터 목록 영역인
+          <code class="inline">&lt;tbody&gt;</code>를 나누어 작성합니다.
+          자바스크립트로 행(<code class="inline">&lt;tr&gt;</code>)을 추가할
+          때는
+          <strong
+            >반드시 <code class="inline">&lt;tbody&gt;</code>를 선택</strong
+          >해야 합니다.
+        </p>
+
+        <div class="callout warn">
+          <strong>⚠️ 왜 table.innerHTML += "..." 을 쓰면 안 되나요?</strong>
+          &lt;table&gt; 태그에 직접 innerHTML을 더하면 브라우저가 표 전체 구조를
+          처음부터 새로 고칩니다. 만약 기존 행에 버튼 클릭 이벤트나
+          &lt;input&gt; 입력창이 있었다면 모두 초기화되어 사라집니다!
+        </div>
+
+        <ul>
+          <li>
+            <strong>표 내용을 새로 채울 때:</strong>
+            <code class="inline">tbody.innerHTML = 완성된_HTML문자열;</code>
+          </li>
+          <li>
+            <strong>기존 행 아래에 새 행만 안전하게 이어 붙일 때:</strong>
+            <code class="inline"
+              >tbody.insertAdjacentHTML('beforeend', 새_행_HTML);</code
+            >
+          </li>
+        </ul>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="card">
+        <h2>
+          <span class="step-num">STEP 2</span> JSON 문자열을 객체 배열로 바꾸기
+          (JSON.parse)
+        </h2>
+        <p>
+          현재 변수 <code class="inline">str</code>은 앞뒤가 작은따옴표(<code
+            class="inline"
+            >'...'</code
+          >)로 감싸져 있어 컴퓨터 입장에서는
+          <strong>그냥 긴 문장(문자열)</strong>일 뿐입니다. 점(<code
+            class="inline"
+            >.</code
+          >)을 찍어 영화 제목을 꺼내려면
+          <code class="inline">JSON.parse()</code>로 변환해야 합니다.
+        </p>
+
+        <pre><span class="comment">// 1. 따옴표로 감싸진 JSON 문자열 (아직은 단순 텍스트!)</span>
+<span class="keyword">let</span> str = <span class="string">'[{"movieCd":"20267901","movieNm":"앨리","prdtYear":"2027"}]'</span>;
+
+<span class="comment">// 2. JSON.parse()를 사용해 자바스크립트 객체 배열로 변환</span>
+<span class="keyword">const</span> movieList = JSON.<span class="func">parse</span>(str);
+
+<span class="comment">// 3. 이제 인덱스와 점(.)으로 원하는 데이터를 꺼낼 수 있습니다!</span>
+console.<span class="func">log</span>(movieList[0].movieNm);  <span class="comment">// 출력: "앨리"</span>
+console.<span class="func">log</span>(movieList[0].prdtYear); <span class="comment">// 출력: "2027"</span></pre>
+      </section>
+
+      <!-- STEP 3: forEach vs map 입문자 비교 -->
+      <section class="card">
+        <h2>
+          <span class="step-num">STEP 3</span> 배열을 &lt;tr&gt; 문자열로 만드는
+          2가지 방법 (forEach vs map)
+        </h2>
+        <p>
+          <code class="inline">movieList</code> 안에 들어있는 10편의 영화를
+          테이블 행(<code class="inline">&lt;tr&gt;</code>)으로 만드는 대표적인
+          두 가지 방법입니다. 두 방법 모두 실무에서 자주 쓰이므로 원리를 함께
+          익혀두세요!
+        </p>
+
+        <div class="grid-2">
+          <div class="method-box">
+            <h4>방법 A. forEach()로 하나씩 이어 붙이기</h4>
+            <p style="font-size: 0.9rem; color: #475569">
+              빈 그릇(<code class="inline">let html = ''</code>)을 먼저 준비한
+              뒤, 배열을 한 바퀴 돌면서 문자열을 차곡차곡 더하는 직관적인
+              방식입니다.
+            </p>
+            <pre><span class="keyword">let</span> rowsHTML = <span class="string">''</span>; <span class="comment">// 1. 빈 문자열 준비</span>
+
+movieList.<span class="func">forEach</span>((movie, index) =&gt; {
+  <span class="comment">// 2. 한 줄씩 계속 누적해서 더하기 (+=)</span>
+  rowsHTML += <span class="string">`
+    &lt;tr&gt;
+      &lt;td&gt;${index + 1}&lt;/td&gt;
+      &lt;td&gt;${movie.movieNm}&lt;/td&gt;
+      &lt;td&gt;${movie.prdtYear}&lt;/td&gt;
+    &lt;/tr&gt;
+  `</span>;
+});
+
+<span class="comment">// 3. 완성된 문자열을 tbody에 넣기</span>
+tbody.innerHTML = rowsHTML;</pre>
+          </div>
+
+          <div class="method-box">
+            <h4>방법 B. map() + join('')으로 한 번에 변환하기</h4>
+            <p style="font-size: 0.9rem; color: #475569">
+              각 영화 객체를 <code class="inline">&lt;tr&gt;</code> 문자열로 1:1
+              변환한 <strong>새 배열</strong>을 만든 뒤,
+              <code class="inline">.join('')</code>으로 빈틈없이 합치는 세련된
+              방식입니다.
+            </p>
+            <pre><span class="keyword">const</span> rowsHTML = movieList.<span class="func">map</span>((movie, index) =&gt; {
+  <span class="comment">// 1. 변환된 &lt;tr&gt; 문자열을 반환(return)</span>
+  <span class="keyword">return</span> <span class="string">`
+    &lt;tr&gt;
+      &lt;td&gt;${index + 1}&lt;/td&gt;
+      &lt;td&gt;${movie.movieNm}&lt;/td&gt;
+      &lt;td&gt;${movie.prdtYear}&lt;/td&gt;
+    &lt;/tr&gt;
+  `</span>;
+}).<span class="func">join</span>(<span class="string">''</span>); <span class="comment">// 2. 배열을 하나의 문자열로 합치기</span>
+
+<span class="comment">// 3. 완성된 문자열을 tbody에 넣기</span>
+tbody.innerHTML = rowsHTML;</pre>
+          </div>
+        </div>
+
+        <h3>한눈에 보는 차이점</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>forEach() 방식</th>
+              <th>map() + join('') 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>입문자 이해도</strong></td>
+              <td>빈 변수에 하나씩 더하는 구조라 처음 배울 때 이해하기 쉬움</td>
+              <td>
+                "데이터 배열을 HTML 배열로 바꾼다"는 개념을 익히면 매우 깔끔함
+              </td>
+            </tr>
+            <tr>
+              <td><strong>결과물(반환값)</strong></td>
+              <td>반환값이 없음 (<code class="inline">undefined</code>)</td>
+              <td>변환된 요소들이 담긴 <strong>새로운 배열</strong>을 반환</td>
+            </tr>
+            <tr>
+              <td><strong>필수 추가 작업</strong></td>
+              <td>
+                반복문 바깥에 <code class="inline">let rowsHTML = ''</code> 선언
+                필요
+              </td>
+              <td>
+                배열 사이 쉼표(<code class="inline">,</code>)를 없애기 위해 끝에
+                <code class="inline">.join('')</code> 필수
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout info">
+          <strong>🧐 왜 map() 뒤에 꼭 .join('')을 붙여야 하나요?</strong>
+          <code class="inline">map()</code>의 결과는 문자열이 아니라
+          <code class="inline"
+            >['&lt;tr&gt;...&lt;/tr&gt;', '&lt;tr&gt;...&lt;/tr&gt;']</code
+          >
+          형태의 <strong>배열</strong>입니다. 배열을 그대로
+          <code class="inline">innerHTML</code>에 넣으면 자바스크립트가 배열
+          요소 사이에 <strong>쉼표(,)</strong>를 자동으로 넣어서 화면 위쪽에
+          쉼표가 지저분하게 출력됩니다. <code class="inline">.join('')</code>을
+          붙이면 쉼표 없이 깔끔하게 하나로 합쳐집니다!
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="card">
+        <h2>
+          <span class="step-num">STEP 4</span> 실전 데이터 예외 처리 &amp; 전체
+          코드
+        </h2>
+        <p>
+          실제 API 데이터에는 값이 비어 있거나(<code class="inline"
+            >openDt: ""</code
+          >), 감독·제작사처럼
+          <strong>배열 안에 또 배열이 들어있는 경우</strong>가 많습니다.
+          입문자가 꼭 알아야 할 처리 팁입니다.
+        </p>
+
+        <ul>
+          <li>
+            <strong
+              >빈 값 대체하기 (<code class="inline">||</code> 연산자):</strong
+            >
+            <code class="inline">movie.openDt || '미정'</code>처럼 쓰면 개봉일이
+            빈 문자열(<code class="inline">""</code>)일 때 대신
+            <code class="inline">'미정'</code>이 출력됩니다.
+          </li>
+          <li>
+            <strong>배열 속 배열 꺼내기:</strong>
+            <code class="inline">directors</code>는
+            <code class="inline">[{"peopleNm": "봉준호"}]</code> 형태이므로
+            <code class="inline"
+              >movie.directors.map(d =&gt; d.peopleNm).join(', ')</code
+            >으로 이름만 뽑아 쉼표로 연결합니다.
+          </li>
+        </ul>
+
+        <pre><span class="comment">// 전체 통합 코드 (map 방식 기준)</span>
+<span class="keyword">const</span> movieList = JSON.<span class="func">parse</span>(str);
+<span class="keyword">const</span> tbody = document.<span class="func">querySelector</span>(<span class="string">'#movieTable tbody'</span>);
+
+<span class="keyword">const</span> rowsHTML = movieList.<span class="func">map</span>((movie, index) =&gt; {
+  <span class="keyword">const</span> directorNames = movie.directors.<span class="func">map</span>(d =&gt; d.peopleNm).<span class="func">join</span>(<span class="string">', '</span>);
+  <span class="keyword">const</span> companyNames = movie.companys.<span class="func">map</span>(c =&gt; c.companyNm).<span class="func">join</span>(<span class="string">', '</span>) || <span class="string">'-'</span>;
+
+  <span class="keyword">return</span> <span class="string">`
+    &lt;tr&gt;
+      &lt;td&gt;${index + 1}&lt;/td&gt;
+      &lt;td&gt;${movie.movieCd}&lt;/td&gt;
+      &lt;td&gt;&lt;strong&gt;${movie.movieNm}&lt;/strong&gt; (${movie.movieNmEn})&lt;/td&gt;
+      &lt;td&gt;${movie.prdtYear}&lt;/td&gt;
+      &lt;td&gt;${movie.openDt || '미정'}&lt;/td&gt;
+      &lt;td&gt;${movie.typeNm}&lt;/td&gt;
+      &lt;td&gt;${movie.repGenreNm}&lt;/td&gt;
+      &lt;td&gt;${directorNames}&lt;/td&gt;
+      &lt;td&gt;${companyNames}&lt;/td&gt;
+    &lt;/tr&gt;
+  `</span>;
+}).<span class="func">join</span>(<span class="string">''</span>);
+
+tbody.innerHTML = rowsHTML;</pre>
+      </section>
+
+      <footer>
+        자바스크립트 입문자 교안 · JSON.parse() / forEach() / map() &amp; DOM
+        테이블 렌더링
+      </footer>
+    </div>
+
+    <script>
+      let str = '[{"movieCd":"20267901","movieNm":"앨리","movieNmEn":"ALLY","prdtYear":"2027","openDt":"","typeNm":"장편","prdtStatNm":"개봉준비","nationAlt":"한국","genreAlt":"애니메이션","repNationNm":"한국","repGenreNm":"애니메이션","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20205441","companyNm":"(주)바른손씨앤씨"}]},{"movieCd":"20158485","movieNm":"옥자","movieNmEn":"Okja","prdtYear":"2017","openDt":"20170629","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"미국","genreAlt":"어드벤처,액션,드라마","repNationNm":"미국","repGenreNm":"어드벤처","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20104492","companyNm":"플랜 비 엔터테인먼트"},{"companyCd":"20156868","companyNm":"(주)루이스 픽쳐스"}]},{"movieCd":"20090248","movieNm":"마더","movieNmEn":"Mother","prdtYear":"2009","openDt":"20090528","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100558","companyNm":"(주)바른손이앤에이"}]},{"movieCd":"20100457","movieNm":"지리멸렬","movieNmEn":"Incoherence","prdtYear":"1994","openDt":"","typeNm":"단편","prdtStatNm":"기타","nationAlt":"한국","genreAlt":"코미디","repNationNm":"한국","repGenreNm":"코미디","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100572","companyNm":"한국영화아카데미"}]},{"movieCd":"20244821","movieNm":"미키 17","movieNmEn":"Mickey 17","prdtYear":"2025","openDt":"20250228","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"미국","genreAlt":"어드벤처,SF,드라마,코미디","repNationNm":"미국","repGenreNm":"어드벤처","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20104492","companyNm":"플랜 비 엔터테인먼트"},{"companyCd":"20156869","companyNm":"(주)오프스크린"}]},{"movieCd":"20183782","movieNm":"기생충","movieNmEn":"PARASITE","prdtYear":"2019","openDt":"20190530","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100558","companyNm":"(주)바른손이앤에이"}]},{"movieCd":"20060151","movieNm":"괴물","movieNmEn":"The Host","prdtYear":"2006","openDt":"20060727","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"SF,가족,드라마","repNationNm":"한국","repGenreNm":"SF","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100202","companyNm":"영화사청어람(주)"}]},{"movieCd":"20038957","movieNm":"싱크 & 라이즈","movieNmEn":"Sink & Rise","prdtYear":"2003","openDt":"","typeNm":"단편","prdtStatNm":"기타","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[]},{"movieCd":"20126732","movieNm":"프레임 속의 기억들","movieNmEn":"The Memories In My frame","prdtYear":"1994","openDt":"","typeNm":"단편","prdtStatNm":"기타","nationAlt":"한국","genreAlt":"드라마","repNationNm":"한국","repGenreNm":"드라마","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100572","companyNm":"한국영화아카데미"}]},{"movieCd":"20030046","movieNm":"살인의 추억","movieNmEn":"Memories of Murder","prdtYear":"2003","openDt":"20030425","typeNm":"장편","prdtStatNm":"개봉","nationAlt":"한국","genreAlt":"스릴러","repNationNm":"한국","repGenreNm":"스릴러","directors":[{"peopleNm":"봉준호"}],"companys":[{"companyCd":"20100123","companyNm":"(주)싸이더스"}]}]';
+
+      // 1. JSON 문자열을 객체 배열로 변환
+      const movieList = JSON.parse(str);
+      const tbody = document.querySelector('#movieTable tbody');
+      const statusLog = document.getElementById('statusLog');
+
+      // 공통 행 생성 도우미
+      function createRowHTML(movie, index) {
+        const directorNames = movie.directors.map(d => d.peopleNm).join(', ');
+        const companyNames = movie.companys.map(c => c.companyNm).join(', ') || '-';
+        const statusClass = movie.prdtStatNm === '개봉' ? 'status-open' : (movie.prdtStatNm === '개봉준비' ? 'status-prep' : 'status-etc');
+
+        return `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${movie.movieCd}</td>
+            <td><strong>${movie.movieNm}</strong> <span style="color:#64748b;font-size:0.85em;">(${movie.movieNmEn})</span></td>
+            <td>${movie.prdtYear}</td>
+            <td>${movie.openDt || '<span class="badge-status ' + statusClass + '">' + movie.prdtStatNm + '</span>'}</td>
+            <td>${movie.typeNm}</td>
+            <td>${movie.repGenreNm}</td>
+            <td>${directorNames}</td>
+            <td>${companyNames}</td>
+          </tr>
+        `;
+      }
+
+      // 방법 1: map()으로 렌더링
+      function renderWithMap(list) {
+        const rowsHTML = list.map((movie, index) => createRowHTML(movie, index)).join('');
+        tbody.innerHTML = rowsHTML;
+      }
+
+      // 방법 2: forEach()로 렌더링
+      function renderWithForEach(list) {
+        let rowsHTML = '';
+        list.forEach((movie, index) => {
+          rowsHTML += createRowHTML(movie, index);
+        });
+        tbody.innerHTML = rowsHTML;
+      }
+
+      // 초기 렌더링
+      renderWithMap(movieList);
+
+      // 버튼 이벤트 연결
+      document.getElementById('btnMap').addEventListener('click', () => {
+        renderWithMap(movieList);
+        statusLog.innerHTML = '현재 상태: <strong>map() + join('')</strong> 방식으로 10편의 영화를 출력했습니다.';
+      });
+
+      document.getElementById('btnForEach').addEventListener('click', () => {
+        renderWithForEach(movieList);
+        statusLog.innerHTML = '현재 상태: <strong>forEach() + 누적(+=)</strong> 방식으로 10편의 영화를 출력했습니다.';
+      });
+
+      document.getElementById('btnFeature').addEventListener('click', () => {
+        const featureMovies = movieList.filter(m => m.typeNm === '장편');
+        renderWithMap(featureMovies);
+        statusLog.innerHTML = '현재 상태: <strong>filter()</strong>로 걸러낸 장편 영화 6편만 출력했습니다.';
+      });
+
+      document.getElementById('btnAppend').addEventListener('click', () => {
+        const currentCount = tbody.querySelectorAll('tr').length;
+        const sampleRow = `
+          <tr style="background-color:#fefce8;">
+            <td>${currentCount + 1}</td>
+            <td>20000000</td>
+            <td><strong>플란다스의 개</strong> <span style="color:#64748b;font-size:0.85em;">(Barking Dogs Never Bite)</span></td>
+            <td>2000</td>
+            <td>20000219</td>
+            <td>장편</td>
+            <td>코미디</td>
+            <td>봉준호</td>
+            <td>우노필름</td>
+          </tr>
+        `;
+        tbody.insertAdjacentHTML('beforeend', sampleRow);
+        statusLog.innerHTML = '현재 상태: <strong>insertAdjacentHTML('beforeend')</strong>로 기존 행을 유지한 채 맨 아래에 1행을 추가했습니다.';
+      });
+    </script>
+  </body>
+</html>

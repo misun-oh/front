@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      let str = `[
+                  {"id": 1, "title": "기생충", "year": 2019, "genre": "드라마"},
+                  {"id": 2, "title": "괴물", "year": 2006, "genre": "SF"},
+                  {"id": 3, "title": "살인의 추억", "year": 2003, "genre": "스릴러"}
+                ]`;
+      // 1. 문자열을 오브젝트로 변환후 변수에 저장
+      let obj = JSON.parse(str);
+
+      // 2. 반복문을 이용해서 제목과, 장르를 출력(콘솔, body, table)하기
+      // 2-1. html 출력문장을 생성
+      // for, foreach
+      // 배열의 각 요소를 순회 하며 함수를 실행
+
+      // map은 새로운 배열을 반환 한다
+      let list = obj.map((item) => {
+        console.log(item);
+        let printStr = `
+        <tr>
+          <td>${item.title}</td>
+          <td>${item.genre}</td>
+        </tr>
+        `;
+        return printStr;
+      });
+
+      console.log("list", list);
+      // join : 배열의 각 요소를 하나의 문자열로 합쳐셔 반환
+      console.log("list.join()", list.join(" "));
+
+      // 2-2. 화면에 붙이기
+      window.addEventListener('load', ()=>{
+
+        document.querySelector("tbody").innerHTML = list.join(" ");
+      })
+
+
+    </script>
+  </head>
+  <body>
+    <table>
+      <thead>
+        <th>제목</th>
+        <th>장르</th>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </body>
+</html>
