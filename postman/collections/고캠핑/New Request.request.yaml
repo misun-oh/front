@@ -1,0 +1,11 @@
+$kind: http-request
+url: https://apis.data.go.kr/B551011/GoCamping/basedList?serviceKey=f931aeec3aeefae3b4e96b9ce57db175480644bcacccc5773624b352a1def703&numOfRows=10&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json
+method: GET
+queryParams:
+  serviceKey: f931aeec3aeefae3b4e96b9ce57db175480644bcacccc5773624b352a1def703
+  numOfRows: "10"
+  pageNo: "1"
+  MobileOS: ETC
+  MobileApp: AppTest
+  _type: json
+order: 1000

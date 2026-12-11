@@ -39,7 +39,9 @@
 
       getUserData();
 
-      getUserListData();
+      window.addEventListener("load", () => {
+        getUserListData();
+      });
 
       async function getUserListData() {
         // 서버의 요청 결과를 변수에 저장
@@ -51,9 +53,21 @@
         let data = await response.json();
 
         console.log(data);
-        
+
+        let tbody = document.querySelector("tbody");
+        console.log(tbody);
       }
     </script>
   </head>
-  <body></body>
+  <body>
+    <table>
+      <thead>
+        <tr>
+          <td>이름</td>
+          <td>나이</td>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </body>
 </html>
