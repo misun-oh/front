@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>예외처리 - 소스코드가 끝까지 실행되는지 확인!!!!</h1>
+    <p>
+      실행 중 오류가 나면 프로그램은 그 자리에서 멈춥니다. try 블록에서
+      시도하고, 오류가 나면 catch 블록이 받아서 처리하면 멈추지 않고 이어갈 수
+      있습니다. finally는 성공하든 실패하든 항상 실행됩니다.
+    </p>
+    <script>
+      try {
+        // 오류가 발생할 소지가 있는 코드를 try블럭으로 묶어준다
+        JSON.parse("");
+      } catch (e) {
+        console.log("예외가 발생 하였습니다.");
+        console.log(e.message);
+      }
+
+      // 직접 오류 발생 시키기
+      function setRating(n) {
+        // 입력 가능한 별점 0 ~ 5사이의 값
+        // && : 그리고 - 둘다 참이면
+        // || : 또는 - 둘중 어느하나라도 참이면
+        if (n < 0 || n > 5) {
+          // throw : 나를 호출한곳으로 예외를 던진다
+          throw new Error("별점은 5점까지 입력 가능합니다.\n(0점으로 초기화)");
+        }
+
+        return n;
+      }
+      let strRating;
+      try {
+        // let 키워드는 코드블럭을 벗어나면 없어짐
+        // 선언부를 코드블럭 밖에 작성
+        strRating = setRating(10);
+      } catch (error) {
+        // let strRating = 0; // 지역변수로 선언됨 - 외부 변수에 값이 들어가지 않는다
+        console.log(error.message);
+        strRating = 0;
+      } finally {
+        // 오류가 발생하든 발생하지 않든 언제나 실행되는 블럭
+        // 생략이 가능!
+        console.log('자원의 반납/해제');
+      }
+      console.log("별점", strRating);
+
+      // 로딩완료가 콘솔창에 출력이 되어야지 프로그램 코드가 모드 실행된것!
+      console.log("로딩완료");
+    </script>
+  </body>
+</html>

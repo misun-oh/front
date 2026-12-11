@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://127.0.0.1:5500/js/7.%20%EB%B9%84%EB%8F%99%EA%B8%B0%ED%86%B5%EC%8B%A0%20-%20fetch.html
+method: GET
+order: 1000

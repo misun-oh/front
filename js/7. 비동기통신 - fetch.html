@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      console.log("1. 시작");
+      //alert("메세지 출력"); // 사용자가 확인버튼을 누를때까지 대기
+      console.log("2. 종료");
+
+      // 반드시 함수 앞에 async 키워드를 붙입니다.
+      async function getUserData() {
+        try {
+          // 1단계: 서버에 요청을 보내고 응답 헤더가 도착할 때까지 기다림
+          // fetch("요청주소") : 요청주소로 네트워크 요청을 보냄
+          // / 부터 시작 하는 경우 현재 파일이 위치한 서버로 요청을 보냄
+          const response = await fetch("/json/user.json");
+          if (response.ok) {
+            // 2단계: 응답 본문(Body)을 JSON에서 자바스크립트 객체로 변환할 때까지 기다림
+            // .json() : 요청결과를 javascript object로 변환 해서 반환
+            const data = await response.json();
+            console.log("data", data);
+            console.log("받아온 사용자 이름:", data.name);
+          } else {
+            throw new Error(
+              "요청중 예외 발생\n" +
+                response.status +
+                "/" +
+                response.statusText,
+            );
+          }
+        } catch (error) {
+          console.log(error);
+        }
+
+        console.log("네트워크 통신 종료");
+      }
+
+      getUserData();
+
+      getUserListData();
+
+      async function getUserListData() {
+        // 서버의 요청 결과를 변수에 저장
+        let response = await fetch("/json/userList.json");
+        if (!response.ok) {
+          throw new Error("예외 발생");
+        }
+        // 응답결과 본문내용을 JS Object로 변환
+        let data = await response.json();
+
+        console.log(data);
+        
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

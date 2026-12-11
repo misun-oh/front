@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>교안: 왜 innerHTML로 만든 버튼은 클릭이 안 될까?</title>
+    <title>교안: 동적으로 추가한 버튼의 클릭 이벤트, 왜 동작하지 않을까?</title>
     <style>
         @page {
             size: A4;
@@ -187,7 +187,7 @@
 <body>
 
     <div class="header-banner">
-        <h1>"왜 innerHTML로 만든 버튼은 클릭이 안 될까?"</h1>
+        <h1>"동적으로 추가한 버튼의 클릭 이벤트, 왜 동작하지 않을까?"</h1>
         <p>이벤트 흐름(Bubbling/Capturing)의 이해와 효율적인 동적 DOM 제어(Event Delegation)</p>
     </div>
 
@@ -200,10 +200,10 @@
     </ul>
 
     <h2>2. 문제 제기: 사라진 이벤트 리스너</h2>
-    <p>JavaScript를 활용해 화면을 갱신할 때, 우리는 흔히 <code>innerHTML</code>을 사용하여 HTML 문자열을 주입합니다. 하지만 이때 이전에 연결해 둔 이벤트가 동작하지 않는 기현상이 발생합니다.</p>
+    <p>JavaScript로 화면에 요소를 동적으로 추가할 때, 새 요소의 클릭 이벤트가 동작하지 않는 것처럼 보일 수 있습니다. 이는 <code>innerHTML</code>이 클릭을 막아서가 아니라, 새로 만들어진 요소에 기존 이벤트 리스너가 자동으로 연결되지 않기 때문입니다.</p>
     
     <div class="alert-box">
-        <strong>🚨 흔한 실수 시나리오:</strong><br>
+        <strong>흔한 실수 시나리오:</strong><br>
         1. 페이지가 처음 로드되었을 때 <code>document.querySelectorAll('.delete-btn')</code>로 모든 삭제 버튼을 찾아 이벤트를 등록합니다.<br>
         2. 사용자가 [추가] 버튼을 누르면 <code>container.innerHTML += '...&lt;button class="delete-btn"&gt;삭제&lt;/button&gt;'</code> 코드가 실행됩니다.<br>
         3. <strong>결과:</strong> 새로 추가된 삭제 버튼을 아무리 클릭해도 아무런 반응이 없습니다.
@@ -211,9 +211,13 @@
 
     <h3>왜 이런 현상이 발생할까요?</h3>
     <ol>
-        <li><strong>평가 시점의 한계:</strong> <code>addEventListener</code> 코드가 실행되는 시점에는 화면에 '기존 요소'만 존재합니다. 브라우저는 당시 존재하던 노드들에게만 이벤트를 인쇄하듯 붙여놓고 지나갑니다.</li>
-        <li><strong>innerHTML의 파괴적 특성:</strong> <code>innerHTML</code>을 변경하면 기존의 자식 노드들이 브라우저 메모리에서 완전히 삭제된 후 새로운 HTML 문자열을 기반으로 **처음부터 다시 생성**됩니다. 이 과정에서 기존 노드에 걸려있던 이벤트 리스너들까지 함께 유실됩니다.</li>
+        <li><strong>등록 시점:</strong> <code>querySelectorAll()</code>은 호출된 순간 존재하는 요소만 찾습니다. 따라서 나중에 추가된 버튼에는 앞서 등록한 이벤트 리스너가 붙지 않습니다.</li>
+        <li><strong><code>innerHTML +=</code>의 주의점:</strong> 이 방식은 기존 HTML을 읽고 새 문자열과 합친 뒤 자식 노드들을 다시 파싱합니다. 기존 자식 노드에 직접 등록한 이벤트 리스너도 새 노드로 옮겨지지 않습니다.</li>
     </ol>
+    <div class="callout">
+        <div class="callout-title">핵심 정리</div>
+        <p><code>innerHTML</code> 자체가 클릭을 막는 것은 아닙니다. 새 요소를 만든 뒤 그 요소에 직접 이벤트를 등록해도 클릭은 동작합니다. 다만 요소가 추가될 때마다 이벤트를 등록해야 하므로, 요소가 계속 추가되는 목록에서는 부모에 이벤트를 한 번만 등록하는 <strong>이벤트 위임</strong>이 간편합니다.</p>
+    </div>
 
     <h2>3. 브라우저의 이벤트 전달 메커니즘 (3가지 단계)</h2>
     <p>이 문제를 우아하게 해결하기 위해서는 브라우저가 이벤트를 어떻게 전달하는지 그 시스템을 알아야 합니다. 어떤 요소를 클릭했을 때, 브라우저는 해당 요소만 콕 집어 이벤트를 실행하지 않고 최상위 부모로부터 <strong>U자 형태</strong>로 순회합니다.</p>
@@ -251,7 +255,7 @@
     </div>
 
     <h2>4. 해결책: 이벤트 위임 (Event Delegation)</h2>
-    <p>자식 요소가 언제 생성될지 모르거나 수시로 바뀐다면, <strong>"언제나 그 자리에 고정되어 있는 변하지 않는 부모 요소"</strong>에게 이벤트를 딱 한 번만 위임하는 테크닉을 사용합니다. 자식에게 발생한 이벤트가 <strong>버블링</strong>을 통해 부모에게 전달되는 특성을 이용하는 것입니다.</p>
+    <p>자식 요소가 언제 생성될지 모르거나 수시로 바뀐다면, <strong>"언제나 그 자리에 고정되어 있는 부모 요소"</strong>에게 이벤트를 한 번만 등록합니다. 자식에게 발생한 이벤트가 <strong>버블링</strong>을 통해 부모에게 전달되므로, 나중에 추가된 자식의 이벤트도 처리할 수 있습니다.</p>
 
     <h3>이벤트 위임 구현의 핵심 로직</h3>
     <pre><code>// 1. 동적으로 요소를 담을 고정된 부모 요소를 선택합니다.
@@ -259,15 +263,16 @@ const parentList = document.querySelector('#todo-list');
 
 // 2. 부모에게 단 하나의 이벤트 리스너만 설정합니다.
 parentList.addEventListener('click', function(event) {
-    // event.target은 실제 클릭된 가장 안쪽의 요소를 가리킵니다.
-    
-    // 3. 원하는 자식 요소(예: 삭제 버튼)가 맞는지 조건문으로 필터링합니다.
-    if (event.target.classList.contains('delete-btn')) {
-        // 4. 매칭된다면 실제 수행할 로직을 실행합니다.
-        const targetRow = event.target.closest('li');
-        targetRow.remove();
-        console.log('동적 요소 삭제 완료!');
-    }
+    // 버튼 안의 아이콘이나 글자를 눌러도 가장 가까운 버튼을 찾습니다.
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest('.delete-btn');
+
+    // 목록 바깥의 요소는 처리하지 않습니다.
+    if (!button || !parentList.contains(button)) return;
+
+    const targetRow = button.closest('li');
+    targetRow?.remove();
+    console.log('삭제 완료!');
 });</code></pre>
 
     <h2>5. 이벤트 위임 패턴의 핵심 장점</h2>
@@ -279,7 +284,7 @@ parentList.addEventListener('click', function(event) {
 
     <div class="callout">
         <div class="callout-title">📝 요약 및 결론</div>
-        <p>"왜 innerHTML로 만든 버튼은 클릭이 안 될까?"에 대한 답은 **"버튼이 태어날 때 이벤트 리스너를 받지 못했고, 기존 리스너는 파괴되었기 때문"**입니다. 이를 해결하기 위해 우리는 이벤트가 부모로 거슬러 올라가는 **이벤트 버블링** 메커니즘을 활용하여, 상위 부모에게 이벤트를 대행시키는 **이벤트 위임**을 구현해야 합니다.</p>
+        <p>동적으로 추가한 버튼에 이벤트가 동작하지 않는 흔한 이유는 기존 버튼에만 이벤트 리스너를 등록했기 때문입니다. 기존 노드가 <code>innerHTML</code> 변경으로 다시 만들어지는 경우에는 그 노드에 직접 등록한 리스너도 유지되지 않습니다. 버튼이 추가될 때마다 리스너를 등록하거나, 부모에서 버블링을 이용하는 <strong>이벤트 위임</strong>을 사용하면 해결할 수 있습니다.</p>
     </div>
 
 </body>
