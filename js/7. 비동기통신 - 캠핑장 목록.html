@@ -9,12 +9,36 @@
     <script src="/js/7. 비동기통신 - 캠핑장 목록.js"></script>
   </head>
   <body>
-    <a href="https://choriauto.campingt.me/3849/home/index">캠핑장</a>
+    <form
+      action="https://apis.data.go.kr/B551011/GoCamping/basedList"
+      name="campForm"
+    >
+      <h1>form을 이용해서 요청하기</h1>
+      OS구분<input type="text" name="MobileOS" value="ETC" id="" /><br />
+      MobileOS<input type="text" name="MobileApp" value="AppTest" /><br />
+      serviceKey<input
+        type="text"
+        name="serviceKey"
+        value="91f4099e40031e53595bbecc529ec35699d6d8d81caeb03b287e80fdf907cd1a"
+      /><br />
+      type<input type="text" name="_type" id="" value="json" /><br />
+      pateNo <input type="text" name="pageNo" id="" value="1" /><br />
+      <input type="submit" value="요청/전송" /><br />
+      <hr />
+      <input type="button" value="1" onclick="go(1)" />
+      <input type="button" value="2" onclick="go(2)" />
+      <input type="button" value="3" onclick="go(3)" />
+      <input type="button" value="4" onclick="go(4)" />
+      <input type="button" value="5" onclick="go(5)" />
+    </form>
 
     <h1>캠핑장 목록</h1>
     <table id="goCamp">
       <thead></thead>
       <tbody></tbody>
     </table>
+
+    <!-- 페이지 블럭 -->
+    <div id="pageDiv"></div>
   </body>
 </html>

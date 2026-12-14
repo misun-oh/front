@@ -4,7 +4,10 @@
 window.addEventListener("load", () => {
   //console.log('페이제가 로딩되었습니다');
   // 캠핑장 목록 출력
-  getList();
+  // getList();
+  // 요청 페이지 번호, 블럭당 페이지의수
+  // 1 2 3 4 5
+  pageNavi(1, 5);
 });
 
 // getList()
@@ -40,7 +43,13 @@ async function getList() {
   console.log("goCapm tbody", tbody);
   let list = data.response.body.items.item;
   console.log("list", list);
+
   let strArr = list.map((item) => {
+    // 홈페이지 주소가 있으면 캠핑장이름에 링크를
+    // 없으면 캠핑장 이름을 출력
+    let homepage = item.homepage
+      ? `<a href="${item.homepage}">${item.facltNm}</a>`
+      : item.facltNm;
     // 삼항연산자
     // 조건 ? 참일때 : 거짓일때
     let imgUrl = item.firstImageUrl
@@ -48,16 +57,43 @@ async function getList() {
       : "https://www.esquire.co.za/images/noimg.png";
 
     // 홈페이지 주소가 있으면 홈페이지로 이동하도록 링크를 걸어줌
-    if (item.homepage) {
-      return `<tr><td>
-                <a href="${item.homepage}">${item.facltNm}</a>
-                
-              </td><td><img src="${imgUrl}" alt=""></td></tr>`;
-    } else {
-      return `<tr><td>
-                ${item.facltNm}
-              </td><td><img src="${imgUrl}" alt=""></td></tr>`;
-    }
+    return `<tr><td>${homepage}</td>
+              <td><img src="${imgUrl}" alt=""></td></tr>`;
   });
+  // 캠핑장 리스트를 화면에 출력
   tbody.innerHTML = strArr.join("");
+
+  // 페이징 처리
+  // 11페이지까지 있는 게시판
+  pageNavi(1, 5, 105, 10);
+  //pageNavi(1, 5, data.totalCount, 10);
+}
+
+// 페이지 번호를 파라메터로 전달 받아서 pageNo요소의 값을 변경하고 폼을 전송하는 함수(메서드)
+function go(pageNo) {
+  document.querySelector("[name=pageNo]").value = pageNo;
+  // 폼을 이용해서 서버에 요청!
+  campForm.submit();
+}
+/** 파라메터를 이용해서 페이지 블럭을 그리는 함수 */
+// 블럭당 페이지의 수는 초기값으로 10을 갖는다
+// totalCnt : 게시물의 총건수
+// numOfRows : 페이지당 게시물의수
+function pageNavi(pageNo, pagesPerBlock = 10, totalCnt, numOfRows = 10) {
+  let pageDiv = document.querySelector("#pageDiv");
+
+  console.log("pagesPerBlock", pagesPerBlock);
+  // 블럭의 끝번호
+  let endPage = Math.ceil(pageNo / pagesPerBlock) * pagesPerBlock;
+  // 블럭의 시작번호
+  let startPage = endPage - (pagesPerBlock - 1);
+  // 블럭의 진짜 끝번호를 구하기
+  let realEnd = Math.ceil(totalCnt / numOfRows);
+  endPage = endPage > realEnd ? realEnd : endPage;
+
+  let content = "";
+  for (let i = startPage; i <= endPage; i++) {
+    content += `<input type="button" value=${i}>`;
+  }
+  pageDiv.innerHTML = content;
 }
