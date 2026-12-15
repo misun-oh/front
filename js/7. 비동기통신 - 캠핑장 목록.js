@@ -4,22 +4,21 @@
 window.addEventListener("load", () => {
   //console.log('페이제가 로딩되었습니다');
   // 캠핑장 목록 출력
-  // getList();
-  // 요청 페이지 번호, 블럭당 페이지의수
-  // 1 2 3 4 5
-  pageNavi(1, 5);
+  getList(10);
 });
 
-// getList()
-// 함수가 호출 되었습니다 메세지 출력
+// 전역변수
+// 페이지당 게시물의 수
+const numOfRows = 20;
+const pagesPerBlock = 5;
 /**
  * API를 통해 캠핑장 정보를 조회 하고 화면에 출력합니다
  */
-async function getList() {
+async function getList(pageNo = 1) {
   //console.log('함수가 호출 되었습니다');
   // fetch 요청(request)의 결과는 응답(response)객체
   let res = await fetch(
-    "https://apis.data.go.kr/B551011/GoCamping/basedList?serviceKey=f931aeec3aeefae3b4e96b9ce57db175480644bcacccc5773624b352a1def703&numOfRows=20&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json",
+    `https://apis.data.go.kr/B551011/GoCamping/basedList?serviceKey=f931aeec3aeefae3b4e96b9ce57db175480644bcacccc5773624b352a1def703&numOfRows=${numOfRows}&pageNo=${pageNo}&MobileOS=ETC&MobileApp=AppTest&_type=json`,
   );
 
   // res : 응답 객체가 들어있는 변수
@@ -44,6 +43,9 @@ async function getList() {
   let list = data.response.body.items.item;
   console.log("list", list);
 
+  // 페이지 블럭을 그리기 위한 데이터
+  let totalCnt = data.response.body.totalCount;
+
   let strArr = list.map((item) => {
     // 홈페이지 주소가 있으면 캠핑장이름에 링크를
     // 없으면 캠핑장 이름을 출력
@@ -65,8 +67,8 @@ async function getList() {
 
   // 페이징 처리
   // 11페이지까지 있는 게시판
-  pageNavi(1, 5, 105, 10);
-  //pageNavi(1, 5, data.totalCount, 10);
+  //pageNavi(1, 5, 105, 10);
+  pageNavi(pageNo, totalCnt);
 }
 
 // 페이지 번호를 파라메터로 전달 받아서 pageNo요소의 값을 변경하고 폼을 전송하는 함수(메서드)
@@ -76,10 +78,9 @@ function go(pageNo) {
   campForm.submit();
 }
 /** 파라메터를 이용해서 페이지 블럭을 그리는 함수 */
-// 블럭당 페이지의 수는 초기값으로 10을 갖는다
 // totalCnt : 게시물의 총건수
 // numOfRows : 페이지당 게시물의수
-function pageNavi(pageNo, pagesPerBlock = 10, totalCnt, numOfRows = 10) {
+function pageNavi(pageNo, totalCnt) {
   let pageDiv = document.querySelector("#pageDiv");
 
   console.log("pagesPerBlock", pagesPerBlock);
@@ -92,8 +93,16 @@ function pageNavi(pageNo, pagesPerBlock = 10, totalCnt, numOfRows = 10) {
   endPage = endPage > realEnd ? realEnd : endPage;
 
   let content = "";
+  content +=
+    startPage != 1
+      ? `<input type="button" value="◀" onclick="getList(${startPage - 1})">`
+      : "";
   for (let i = startPage; i <= endPage; i++) {
-    content += `<input type="button" value=${i}>`;
+    content += `<input type="button" value=${i} onclick="getList(${i})">`;
   }
+  content +=
+    endPage < realEnd
+      ? `<input type="button" value="▶" onclick="getList(${endPage + 1})">`
+      : "";
   pageDiv.innerHTML = content;
 }
