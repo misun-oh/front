@@ -15,11 +15,24 @@ const pagesPerBlock = 5;
  * API를 통해 캠핑장 정보를 조회 하고 화면에 출력합니다
  */
 async function getList(pageNo = 1) {
+  // 쿼리스트링을 쉽게 작성하는 객체
+  // serviceKey=f931aeec3aeefae3b4e96b9ce57db175480644bcacccc5773624b352a1def703
+  // &numOfRows=${numOfRows}&pageNo=${pageNo}&MobileOS=ETC&MobileApp=AppTest&_type=json
+  const baseURL = "https://apis.data.go.kr/B551011/GoCamping/basedList";
+  const params = new URLSearchParams();
+  params.append(
+    "serviceKey",
+    "f931aeec3aeefae3b4e96b9ce57db175480644bcacccc5773624b352a1def703",
+  );
+  params.append("numOfRows", numOfRows);
+  params.append("pageNo", pageNo);
+  params.append("MobileOS", "ETC");
+  params.append("MobileApp", "AppTest");
+  params.append("_type", "json");
+
   //console.log('함수가 호출 되었습니다');
   // fetch 요청(request)의 결과는 응답(response)객체
-  let res = await fetch(
-    `https://apis.data.go.kr/B551011/GoCamping/basedList?serviceKey=f931aeec3aeefae3b4e96b9ce57db175480644bcacccc5773624b352a1def703&numOfRows=${numOfRows}&pageNo=${pageNo}&MobileOS=ETC&MobileApp=AppTest&_type=json`,
-  );
+  let res = await fetch(`${baseURL}?${params.toString()}`);
 
   // res : 응답 객체가 들어있는 변수
   // res.json() : 응답객체의 body영역의 데이터를 자바스크립트 Object로 변환후 반환

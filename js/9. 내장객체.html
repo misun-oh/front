@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      // timeDiv요소안에 현재 시간을 출력해봅시다
+      window.addEventListener("load", () => {
+        // 한번 실행하고 끝!
+        let div = document.querySelector("#timeDiv");
+        let now = new Date();
+        div.innerHTML = now.toLocaleTimeString();
+
+        // 일정시간만다 함수를 반복 실행
+        // setInterval(함수, 시간(ms))
+        setInterval(() => {
+          let now = new Date();
+          div.innerHTML = now.toLocaleTimeString();
+        }, 1000);
+
+        let startBtn = document.querySelector("#start");
+        let endBtn = document.querySelector("#end");
+        let initBtn = document.querySelector("#init");
+        let intervalId;
+        let box = document.querySelector("#box");
+
+        initBtn.addEventListener("click", () => {
+          box.innerHTML = 0;
+        });
+        startBtn.addEventListener("click", () => {
+          // 이미 실행중인 경우에는 콘솔에 로그를 출력
+          if (intervalId) {
+            console.log("이미 실행중입니다.");
+            return;
+          }
+
+          // 1초에 한번씩 콜백함수를 실행
+          // 종료하기 위해서 intervalId를 매개변수로 전달 해야함
+          intervalId = setInterval(() => {
+            let now = new Date();
+            box.innerHTML =
+              now.getHours() +
+              " : " +
+              now.getMinutes() +
+              " : " +
+              now.getSeconds();
+            //box.innerHTML = Number(box.innerHTML) + 1;
+          }, 1000);
+
+          console.log(intervalId + "번 인터벌 시작 합니다.");
+        });
+
+        endBtn.addEventListener("click", () => {
+          console.log(intervalId + "번 인터벌 종료 합니다.");
+          clearInterval(intervalId);
+          // 인터벌ID 초기화
+          intervalId = "";
+        });
+      });
+
+      setTimeout(() => {
+        location.href = "http://naver.com";
+      }, 3000);
+    </script>
+    <style>
+      #box {
+        font-size: 5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="timeDiv"></div>
+    <hr />
+    <h1>타이머</h1>
+    <button id="start">시작</button><button id="end">종료</button
+    ><button id="init">초기화</button>
+    <div id="box">12:10:35</div>
+    <hr />
+    3초후에 네이버로 이동합니다.
+  </body>
+</html>

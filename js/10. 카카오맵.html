@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Kakao 지도 시작하기</title>
+  </head>
+  <body>
+    <div id="map" style="width: 500px; height: 400px"></div>
+    <!-- 
+    1. 카카오 개발자 센터에 앱 등록
+    2. javascript 플랫폼 키를 발급 받고 사용할 IP를 등록하기
+    3. 카카오맵 사용 으로 전환
+    4. 샘플소스 복붙 -> appkey를 발급받은 키로 변경
+    -->
+    <script
+      type="text/javascript"
+      src="//dapi.kakao.com/v2/maps/sdk.js?appkey=7fb72ab2dea842f6f7a283d5ecbe5a7b"
+    ></script>
+
+    <script>
+      // 아이디로 요소를 선택
+      // document.getElementById("map"); == document.querySelector("#map")
+      var container = document.getElementById("map");
+      var options = {
+        // 지도의 좌표를 설정
+        center: new kakao.maps.LatLng(33.450701, 126.570667),
+        // 지도 줌 레벨 설정
+        level: 3,
+      };
+
+      // 지도를 화면에 출력하기
+      var map = new kakao.maps.Map(container, options);
+
+      // 지도의 위치를 이동!
+      function panTo() {
+        // 이동할 위도 경도 위치를 생성합니다
+        var moveLatLon = new kakao.maps.LatLng(37.2772592, 127.0280278);
+
+        // 현재 지도의 레벨을 얻어옵니다
+        var level = map.getLevel();
+
+        // 지도를 1레벨 올립니다 (지도가 축소됩니다)
+        //map.setLevel(level + 2);
+
+        // 지도 중심을 부드럽게 이동시킵니다
+        // 만약 이동할 거리가 지도 화면보다 크면 부드러운 효과 없이 이동합니다
+        map.panTo(moveLatLon);
+
+        // 마커가 표시될 위치입니다
+        var markerPosition = new kakao.maps.LatLng(37.2772592, 127.0280278);
+
+        // 마커를 생성합니다
+        var marker = new kakao.maps.Marker({
+          position: markerPosition,
+        });
+
+        // 마커가 지도 위에 표시되도록 설정합니다
+        marker.setMap(map);
+      }
+    </script>
+    <button onclick="panTo()">학원 근처로 이동하기</button>
+  </body>
+</html>
